@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { NgForm } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
+import { AnalyticsService } from '../analytics.service';
+import { getAttribution } from '../attribution';
 
 interface ProfileForm {
   name: string;
@@ -51,7 +53,7 @@ export class ProfileEvaluationComponent {
   done = false;
   error = '';
 
-  constructor(private http: HttpClient, title: Title, meta: Meta) {
+  constructor(private http: HttpClient, title: Title, meta: Meta, private analytics: AnalyticsService) {
     const y = new Date().getFullYear();
     this.intakes = [String(y + 1), String(y + 2), String(y + 3), 'Not decided'];
     title.setTitle('Free MBA Profile Evaluation | GMATclap');
@@ -95,10 +97,11 @@ export class ProfileEvaluationComponent {
       return;
     }
     this.sending = true;
-    this.http.post<{ ok: boolean; error?: string }>('/api/profile.php', this.form).subscribe({
+    this.http.post<{ ok: boolean; error?: string }>('/api/profile.php', { ...this.form, ...getAttribution() }).subscribe({
       next: () => {
         this.sending = false;
         this.done = true;
+        this.analytics.lead('profile_evaluation');
       },
       error: (e) => {
         this.sending = false;

@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { AnalyticsService } from '../analytics.service';
+import { getAttribution } from '../attribution';
 
 
 
@@ -11,12 +13,12 @@ import { HttpClient } from '@angular/common/http';
 export class ContactusComponent {
   formData: any = {};
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private analytics: AnalyticsService) {}
 
   submitForm() {
-    this.http.post<any>('/api/enquiry.php', this.formData).subscribe(
+    this.http.post<any>('/api/enquiry.php', { ...this.formData, ...getAttribution(), form: 'contact' }).subscribe(
       response => {
-        console.log(response);
+        this.analytics.lead('contact');
         alert('Enquiry submitted successfully!');
         // Reset form data after successful submission
         this.formData = {};

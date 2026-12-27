@@ -6,3 +6,41 @@ RedirectMatch 404 /\.(git|github)(/|$)
 </FilesMatch>
 
 Options -Indexes
+
+# Our own "page not found" page, served with a real 404 status.
+ErrorDocument 404 /not-found/index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. One address for the whole site: https://www.gmatclap.com (keep in step with SITE_URL in src/app/seo.config.ts).
+#    One 301 hop from http:// or gmatclap.com, keeping the path and any ?query.
+RewriteCond %{HTTP_HOST} !^www\.gmatclap\.com$ [NC]
+RewriteRule ^ https://www.gmatclap.com%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://www.gmatclap.com%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Old or duplicate addresses go to the page that replaced them.
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^gmat/?$ /gmatstructure [R=301,L]
+RewriteRule ^master(/gmat-with-raaj)?/?$ /master-gmat-with-raaj [R=301,L]
+
+# 3. Pages have no trailing slash: /about/ goes to /about, and /about is served from about/index.html.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+DirectorySlash Off
+
+# Long cache for fingerprinted build files; pages are always checked again.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

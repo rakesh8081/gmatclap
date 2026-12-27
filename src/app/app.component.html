@@ -1,4 +1,8 @@
 <router-outlet></router-outlet>
-<!-- <app-footer></app-footer> -->
-<!-- <app-header></app-header> -->
-<!-- <app-gmatmastery></app-gmatmastery> -->
+<div class="consent" *ngIf="showConsent" role="region" aria-label="Analytics choice">
+  <p>We use Google Analytics to see how visitors use this site. No ads, and we never send your name, email or phone to it. <a href="/privacy-policy">Privacy policy</a></p>
+  <div class="consent-actions">
+    <button type="button" (click)="consent(false)">Decline</button>
+    <button type="button" class="accept" (click)="consent(true)">Accept</button>
+  </div>
+</div>

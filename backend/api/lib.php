@@ -19,6 +19,22 @@ function data_dir(): string
     return $dir;
 }
 
+// Lead source fields sent by the site's forms (UTM tags, first page of the visit, referring site).
+const ATTRIBUTION_FIELDS = [
+    'utm_source'   => 'UTM source',
+    'utm_medium'   => 'UTM medium',
+    'utm_campaign' => 'UTM campaign',
+    'landing_page' => 'Landing page',
+    'referrer'     => 'Referrer',
+];
+
+function attribution_from(array $in): array
+{
+    $a = [];
+    foreach (ATTRIBUTION_FIELDS as $k => $_) $a[$k] = clean($in[$k] ?? '', 200);
+    return $a;
+}
+
 function db(): PDO
 {
     static $pdo = null;
@@ -54,6 +70,11 @@ function db(): PDO
         user_agent  TEXT,
         status      TEXT NOT NULL DEFAULT 'new'
     )");
+    // Where the visitor came from (added Dec 2026). Older databases get the columns added here.
+    $have = array_column($pdo->query('PRAGMA table_info(enquiries)')->fetchAll(), 'name');
+    foreach (ATTRIBUTION_FIELDS as $col => $_) {
+        if (!in_array($col, $have, true)) $pdo->exec("ALTER TABLE enquiries ADD COLUMN $col TEXT");
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT)");
     $pdo->exec("CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT, at INTEGER)");
     return $pdo;
@@ -113,6 +134,8 @@ function notify_new_enquiry(array $e): void
         'Phone:   ' . $e['phone'],
         'City:    ' . $e['city'],
         'Page:    ' . $e['source'],
+        'Source:  ' . trim(($e['utm_source'] ?? '') . ' / ' . ($e['utm_medium'] ?? '') . ' / ' . ($e['utm_campaign'] ?? ''), ' /'),
+        'Landed:  ' . ($e['landing_page'] ?? '') . (($e['referrer'] ?? '') !== '' ? ' (from ' . $e['referrer'] . ')' : ''),
         'Time:    ' . $e['created_at'] . ' IST',
         '',
         'Query:',

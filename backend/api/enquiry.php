@@ -67,11 +67,15 @@ $ref = (string)($_SERVER['HTTP_REFERER'] ?? '');
 $e['source'] = clean(parse_url($ref, PHP_URL_PATH) ?: ($in['source'] ?? ''), 200);
 $e['created_at'] = date('Y-m-d H:i:s');
 
-$st = $pdo->prepare('INSERT INTO enquiries (created_at, name, email, phone, city, queries, source, ip, user_agent)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');
+$e += attribution_from($in);
+
+$st = $pdo->prepare('INSERT INTO enquiries (created_at, name, email, phone, city, queries, source, ip, user_agent,
+                     utm_source, utm_medium, utm_campaign, landing_page, referrer)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 $st->execute([
     $e['created_at'], $e['name'], $e['email'], $e['phone'], $e['city'], $e['queries'], $e['source'],
     $ip, clean($_SERVER['HTTP_USER_AGENT'] ?? '', 300),
+    $e['utm_source'], $e['utm_medium'], $e['utm_campaign'], $e['landing_page'], $e['referrer'],
 ]);
 $id = (int)$pdo->lastInsertId();
 

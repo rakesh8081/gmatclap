@@ -90,6 +90,7 @@ if ($byEmail >= 3 || $byIp >= 10) {
     json_out(429, ['ok' => false, 'error' => 'Too many submissions. Please try again later or call 6301-696274.']);
 }
 
+$p += attribution_from($in);
 $created = date('Y-m-d H:i:s');
 $st = $pdo->prepare('INSERT INTO profiles (created_at, name, email, phone, city, data, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
 $st->execute([

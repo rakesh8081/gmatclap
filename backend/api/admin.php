@@ -97,18 +97,19 @@ if ($loggedIn && $post && $action === 'logout') {
 if ($loggedIn) {
     if ($action === 'export') {
         if ($view === 'profiles') {
-            $head = array_merge(['ID', 'Date (IST)'], array_values(PROFILE_FIELDS), ['Status']);
+            $head = array_merge(['ID', 'Date (IST)'], array_values(PROFILE_FIELDS), array_values(ATTRIBUTION_FIELDS), ['Status']);
             $rows = [];
             foreach (db()->query('SELECT id, created_at, data, status FROM profiles ORDER BY id DESC') as $r) {
                 $d = json_decode($r['data'], true) ?: [];
                 $row = [$r['id'], $r['created_at']];
                 foreach (array_keys(PROFILE_FIELDS) as $k) $row[] = $d[$k] ?? '';
+                foreach (array_keys(ATTRIBUTION_FIELDS) as $k) $row[] = $d[$k] ?? '';
                 $row[] = $r['status'];
                 $rows[] = $row;
             }
         } else {
-            $head = ['ID', 'Date (IST)', 'Name', 'Email', 'Phone', 'City', 'Query', 'Page', 'Status'];
-            $rows = db()->query('SELECT id, created_at, name, email, phone, city, queries, source, status FROM enquiries ORDER BY id DESC')->fetchAll();
+            $head = array_merge(['ID', 'Date (IST)', 'Name', 'Email', 'Phone', 'City', 'Query', 'Page'], array_values(ATTRIBUTION_FIELDS), ['Status']);
+            $rows = db()->query('SELECT id, created_at, name, email, phone, city, queries, source, ' . implode(', ', array_keys(ATTRIBUTION_FIELDS)) . ', status FROM enquiries ORDER BY id DESC')->fetchAll();
         }
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="gmatclap-' . $view . '-' . date('Y-m-d') . '.csv"');

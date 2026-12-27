@@ -49,6 +49,8 @@ jobs:
           mkdir -p out/api
           cp -r backend/api/. out/api/
           cp deploy/.htaccess out/.htaccess
+          python3 scripts/build_seo.py out
+          test -f out/sitemap.xml && test -f out/robots.txt && test -f out/not-found/index.html
           test -f out/index.html
           test -f out/enquiry/index.html
           test -f out/results/index.html
