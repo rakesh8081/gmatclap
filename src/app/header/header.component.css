@@ -2,7 +2,7 @@
 .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
 .bar.g-wrap { max-width: 1360px; }
 .logo { display: inline-flex; align-items: center; gap: 6px; text-decoration: none !important; }
-.logo img { display: block; width: 40px; height: 40px; }
+.logo img { display: block; width: 100px; height: auto; } /* original supplied logo, unchanged */
 .word { font-weight: 800; font-size: 25px; letter-spacing: -0.5px; color: #1f1d1d; line-height: 1; white-space: nowrap; }
 .word .r { color: #c1121f; }
 .nav { display: flex; align-items: center; flex: 1; gap: 8px; flex-wrap: nowrap; min-width: 0; }
