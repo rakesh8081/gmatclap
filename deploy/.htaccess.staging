@@ -48,3 +48,5 @@ DirectorySlash Off
 # Form notifications from staging are not emailed (records still save; see /api/admin.php).
 # To test emails, put a test inbox address here instead of "none".
 SetEnv GC_NOTIFY_EMAIL none
+# Test records are kept outside the web root (staging on 6digital.in hosting).
+SetEnv GC_DATA_DIR /home/u714604022/domains/6digital.in/gmatclap-staging-data

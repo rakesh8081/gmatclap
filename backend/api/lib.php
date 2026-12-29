@@ -5,7 +5,7 @@ declare(strict_types=1);
 date_default_timezone_set('Asia/Kolkata');
 
 // Staging sets GC_NOTIFY_EMAIL (SetEnv in .htaccess) to a test inbox, so test requests never reach GMATclap.
-define('NOTIFY_EMAIL', (getenv('GC_NOTIFY_EMAIL') ?: ($_SERVER['GC_NOTIFY_EMAIL'] ?? '')) ?: 'gmatclap@gmail.com');
+define('NOTIFY_EMAIL', (getenv('GC_NOTIFY_EMAIL') ?: ($_SERVER['GC_NOTIFY_EMAIL'] ?? ($_SERVER['REDIRECT_GC_NOTIFY_EMAIL'] ?? ''))) ?: 'gmatclap@gmail.com');
 const MAIL_FROM    = 'website@gmatclap.com';
 const SITE_NAME    = 'GMATclap';
 
@@ -13,9 +13,15 @@ const SITE_NAME    = 'GMATclap';
 // public_html/api/lib.php -> /home/<user>/domains/gmatclap.com/gmatclap-data
 function data_dir(): string
 {
-    $dir = dirname(__DIR__, 2) . '/gmatclap-data';
+    // Staging can point this elsewhere with SetEnv GC_DATA_DIR (an absolute path outside the web root).
+    $env = getenv('GC_DATA_DIR') ?: ($_SERVER['GC_DATA_DIR'] ?? ($_SERVER['REDIRECT_GC_DATA_DIR'] ?? ''));
+    $dir = $env !== '' ? $env : dirname(__DIR__, 2) . '/gmatclap-data';
     if (!is_dir($dir)) {
         mkdir($dir, 0700, true);
+    }
+    // Belt and braces: if the folder ever ends up inside a web root, refuse to serve it.
+    if (!is_file($dir . '/.htaccess')) {
+        @file_put_contents($dir . '/.htaccess', "Require all denied\n");
     }
     return $dir;
 }
