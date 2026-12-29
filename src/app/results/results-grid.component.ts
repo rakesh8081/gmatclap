@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { RESULTS, StudentResult } from './results.data';
+import { publishedResults, StudentResult } from './results.data';
 
 // Grid of student result cards. Used on the home page (limit 5) and on /results (all).
 @Component({
@@ -9,9 +9,13 @@ import { RESULTS, StudentResult } from './results.data';
 })
 export class ResultsGridComponent {
   @Input() limit = 0;
+  @Input() kind: 'all' | 'scores' | 'admits' = 'all';
 
   get results(): StudentResult[] {
-    return this.limit > 0 ? RESULTS.slice(0, this.limit) : RESULTS;
+    let list = publishedResults();
+    if (this.kind === 'scores') list = list.filter((r) => r.score);
+    if (this.kind === 'admits') list = list.filter((r) => !r.score && r.school);
+    return this.limit > 0 ? list.slice(0, this.limit) : list;
   }
 
   initials(name: string): string {

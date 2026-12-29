@@ -10,7 +10,8 @@ import { BlogPost, BlogTopic, findTopic, POSTS, TOPIC_GROUPS, TOPICS, topicsOf }
   styleUrl: './blog.component.css',
 })
 export class BlogComponent implements OnInit {
-  groups = TOPIC_GROUPS.map((g) => ({ name: g, topics: TOPICS.filter((t) => t.group === g) }));
+  // Release 1: hide topics with no posts, and groups left empty.
+  groups = TOPIC_GROUPS.map((g) => ({ name: g, topics: TOPICS.filter((t) => t.group === g && POSTS.some((p) => p.topics.includes(t.topic))) })).filter((g) => g.topics.length);
   topic?: BlogTopic;
   unknownTopic = false;
   posts: BlogPost[] = POSTS;

@@ -30,3 +30,9 @@
 /blog/topic/technology
 /blog/topic/marketing
 /blog/topic/others
+/mba
+/mba/full-time
+/masters
+/masters/mim
+/masters/finance
+/masters/business-analytics

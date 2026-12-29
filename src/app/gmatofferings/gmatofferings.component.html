@@ -1,105 +1,31 @@
-
 <app-header></app-header>
-<div>
-<h2 style="text-align: center; color: rgb(164, 18, 18)">GMATclap Offerings</h2>
-<div class="card mb-3" style="max-width: 100%">
-  <div class="row g-0">
-    <div class="col-md-4">
-      <img
-        src="assets/images/offerings.jpg"
-        class="img-fluid rounded-start"
-        alt="..."
-        
-      />
+<main>
+  <section class="g-hero">
+    <div class="g-wrap">
+      <h1>Online GMAT classes and personal tutoring</h1>
+      <p class="g-lead">Three ways to prepare with GMATclap, taught by Raaj Tomar. Compare what each includes, then request a demo for the one that fits your test date.</p>
     </div>
-    <div class="col-md-8">
-      <div class="card-body">
-        <h3 class="card-title">GMAT prep-live classes</h3>
-        <ul style="font-size: 22px;">
-          <li>MODE: Online Live Classes on Zoom.</li>
-          <li>
-            DURATION: 60 hours for Verbal, Quant & Data Insight and doubt
-            clearing sessions
-          </li>
-          <li>
-            CONCEPTS: All Concepts of topics covered along with tricks and
-            shortcuts.
-          </li>
-          <li>TEST: For Mock Tests detailed analysis will be provided
-            .</li>
-          <li>
-            More than 3000 OG Questions are shared, solved, and discussed to
-            capitalize on learning.
-          </li>
-          <li>Unlimited revision classes</li>
-          <li>Free classes in a batch if you want to prepare again</li>
-          <li>Handholding until success in GMAT</li>
-          <li>Extra effort on assignment and doubt clearing</li>
-          <li>Complete study material and notes</li>
-
-        </ul>
-        
+  </section>
+  <section class="g-section">
+    <div class="g-wrap g-grid">
+      <div class="g-card course" *ngFor="let c of courses">
+        <h2>{{ c.name }}</h2>
+        <p>{{ c.audience }}</p>
+        <dl><ng-container *ngFor="let d of c.details"><dt>{{ d.label }}</dt><dd>{{ d.value }}</dd></ng-container></dl>
+        <a class="g-btn" routerLink="/enquiry" [queryParams]="{ service: 'demo', course: c.key }">{{ c.cta }}</a>
       </div>
     </div>
-  </div>
-  
-</div>
-
-<div
-  style="
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-  "
->
-  <div
-    class="card border-secondary mb-3"
-    style="max-width: 30rem; background-color: rgb(164, 18, 18)"
-  >
-    <div class="card-header" style="color: white">
-      GMAT 1-ON-1 PERSONAL TUITIONS
+    <div class="g-wrap">
+      <p class="g-muted">Class times are in IST. Ask us about the next batch dates and repeat-batch terms.</p>
+      <p class="g-pending" *ngIf="showPending">To confirm with Raaj before release: live hours, mock counts (130+ vs 300+ topic tests by programme), validity, schedules and repeat-batch terms.</p>
     </div>
-    <div class="card-body text-secondary">
-      <ul style="color: white">
-        <li>Customised & Flexible class schedule</li>
-        <li>One-on-One mentoring</li>
-        <li>Extra effort on assignment and doubt clearing</li>
-        <li>Complete study material and notes</li>
-        <li>TEST: 300+ topic tests and 6 Mock tests</li>
-        <li>Hand holding until you successful in GMAT</li>
-        <li>Free classes in a batch if you want to prepare again</li>
-      </ul>
+  </section>
+  <section class="g-section soft">
+    <div class="g-wrap">
+      <h2>How we teach</h2>
+      <p>Every class follows the D-C-A-T method: diagnosis, concept, application and test. <a class="g-link" routerLink="/pedagogy">See the method with an example</a>.</p>
+      <p>Already a student? Open the <a class="g-link" [href]="testPortal" target="_blank" rel="noopener">online test portal</a>.</p>
     </div>
-  </div>
-  <div
-    class="card border-secondary mb-3"
-    style="max-width: 30rem; background-color: black"
-  >
-    <div class="card-header" style="color: white">GMAT-TESTPLUS</div>
-    <div class="card-body text-secondary">
-      <ul style="color: white">
-        <li>GMAT study material-books and notes</li>
-        <li>TESTS: 130+ topic test,unlimited AI generated tests</li>
-        <li>6 mock tests</li>
-        <li>10 hours live classes</li>
-      </ul>
-    </div>
-  </div>
-  <div
-    class="card border-secondary mb-3"
-    style="max-width: 30rem; background-color: rgb(164, 18, 18)"
-  >
-    <div class="card-header" style="color: white">WHY CHOOSE US</div>
-    <div class="card-body text-secondary">
-      <ul style="color: white">
-        <li>Small Class Size</li>
-        <li>Faculty-IIM A grad,15 years experience</li>
-        <li>Hand Holding Until Success</li>
-        <li>Unlimited revision classes</li>
-      </ul>
-    </div>
-  </div>
-</div>
-</div>
+  </section>
+</main>
 <app-footer></app-footer>

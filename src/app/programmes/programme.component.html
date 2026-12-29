@@ -1,0 +1,106 @@
+<app-header></app-header>
+<main>
+  <section class="g-hero">
+    <div class="g-wrap">
+      <h1>{{ p.name }}</h1>
+      <p class="g-lead">{{ p.intro }}</p>
+      <div class="g-actions">
+        <a class="g-btn" routerLink="/universities" [queryParams]="{ programme: p.directoryKey || null }">{{ p.compareLabel }}</a>
+        <a class="g-btn ghost" routerLink="/free-profile-evaluation" [queryParams]="{ programme: p.evaluationKey }">{{ p.key === 'mim' ? 'Help me choose' : 'Request a free profile evaluation' }}</a>
+      </div>
+      <p class="g-pending" *ngIf="showPending" style="margin-top: 14px">Guide text drafted for Release 1. GMATclap to read and approve.</p>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="g-wrap g-two">
+      <div>
+        <h2>Who it suits</h2>
+        <ul><li *ngFor="let s of p.suits">{{ s }}</li></ul>
+        <p class="g-muted">{{ p.otherRoute }}</p>
+      </div>
+      <div>
+        <h2>Entry criteria</h2>
+        <dl class="crit"><ng-container *ngFor="let e of p.entry"><dt>{{ e.label }}</dt><dd>{{ e.text }}</dd></ng-container></dl>
+        <p class="g-muted">Requirements differ by school and intake. Each school’s own page is the final word.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section soft" *ngIf="p.key === 'mba'">
+    <div class="g-wrap">
+      <h2>MBA formats</h2>
+      <table class="g-table g-cards">
+        <thead><tr><th scope="col">Format</th><th scope="col">Suits</th><th scope="col">Time</th></tr></thead>
+        <tbody><tr *ngFor="let f of formats"><td data-l="Format"><b>{{ f.format }}</b></td><td data-l="Suits">{{ f.suits }}</td><td data-l="Time">{{ f.time }}</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="g-section" *ngIf="p.key === 'mba'" id="mba-vs-mim">
+    <div class="g-wrap">
+      <h2>MBA or MiM?</h2>
+      <table class="g-table g-cards">
+        <thead><tr><th scope="col"></th><th scope="col">MBA</th><th scope="col">Master in Management</th></tr></thead>
+        <tbody><tr *ngFor="let r of vsMim"><th scope="row">{{ r.label }}</th><td data-l="MBA">{{ r.mba }}</td><td data-l="MiM">{{ r.mim }}</td></tr></tbody>
+      </table>
+      <p class="g-muted">Some schools are exceptions, so check each school’s own rules.</p>
+      <a class="g-btn ghost" routerLink="/free-profile-evaluation" [queryParams]="{ programme: 'undecided' }">Help me choose</a>
+    </div>
+  </section>
+
+  <section class="g-section soft" *ngIf="p.key === 'masters'">
+    <div class="g-wrap">
+      <h2>Not sure between an MBA and a master’s?</h2>
+      <p>Compare when applicants start, required experience, course focus, internships, cost and graduate roles.</p>
+      <a class="g-link" routerLink="/mba" fragment="mba-vs-mim">See MBA or MiM</a>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="g-wrap">
+      <h2>Schools</h2>
+      <ng-container *ngIf="isMbaFamily; else mastersSchools">
+        <ul class="schools" *ngIf="schools$ | async as vm">
+          <li *ngFor="let x of vm.items">
+            <a [href]="x.school.deadlineSource" target="_blank" rel="noopener">{{ x.school.name }}</a>
+            <span class="d">{{ x.next ? x.next.local : (vm.state === 'loading' ? 'Loading…' : 'Check official site') }}</span>
+          </li>
+        </ul>
+        <a class="g-link" routerLink="/universities" [queryParams]="{ programme: p.directoryKey || null }">See all schools and deadlines</a>
+      </ng-container>
+      <ng-template #mastersSchools>
+        <p>We are adding {{ p.key === 'masters' ? 'master’s' : p.name }} programmes to the school directory once each has its own verified official source. We will not show an MBA date in place of a master’s date.</p>
+        <a class="g-btn ghost" routerLink="/free-profile-evaluation" [queryParams]="{ programme: p.evaluationKey }">Ask for a shortlist</a>
+      </ng-template>
+    </div>
+  </section>
+
+  <section class="g-section soft">
+    <div class="g-wrap g-two">
+      <div><h2>Cost and funding</h2><p *ngFor="let c of p.cost">{{ c }}</p></div>
+      <div><h2>Careers</h2><p *ngFor="let c of p.careers">{{ c }}</p></div>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="g-wrap">
+      <h2>Application help</h2>
+      <p *ngFor="let a of p.application">{{ a }}</p>
+      <div class="g-actions">
+        <a class="g-link" routerLink="/blog">Related articles</a>
+        <a class="g-link" routerLink="/enquiry" [queryParams]="{ service: 'admissions', programme: p.evaluationKey }">Discuss my application</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="g-section soft">
+    <div class="g-wrap g-faq">
+      <h2>Questions</h2>
+      <details *ngFor="let f of p.faqs"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+      <p style="margin-top: 20px"><a class="g-btn" routerLink="/free-profile-evaluation" [queryParams]="{ programme: p.evaluationKey }">Request a free profile evaluation</a></p>
+      <p class="g-muted">Reviewed {{ p.updated }}.<ng-container *ngIf="p.related?.length"> Related: <ng-container *ngFor="let r of p.related; let last = last"><a [routerLink]="r.path" [fragment]="r.fragment">{{ r.label }}</a><ng-container *ngIf="!last"> · </ng-container></ng-container></ng-container></p>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

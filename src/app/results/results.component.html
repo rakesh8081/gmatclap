@@ -1,20 +1,24 @@
 <app-header></app-header>
+<main>
+  <section class="results-hero">
+    <h1>GMAT scores and MBA admissions stories</h1>
+    <p>Results of GMATclap students, shown with their permission.</p>
+  </section>
 
-<section class="results-hero">
-  <h1>Our Star Performers</h1>
-  <p>
-    GMAT scores and business-school admits of GMATclap students, coached by Raaj Tomar (IIM Ahmedabad).
-  </p>
-</section>
+  <section class="g-section" *ngIf="scores > 0">
+    <div class="g-wrap">
+      <h2>GMAT scores</h2>
+      <app-results-grid kind="scores"></app-results-grid>
+      <div class="g-actions" style="justify-content: center"><a class="g-btn" routerLink="/gmatofferings">Explore classes</a></div>
+    </div>
+  </section>
 
-<app-results-grid></app-results-grid>
-
-<section class="results-cta">
-  <h2>Want to be on this page next?</h2>
-  <p>Attend a free demo session before signing up.</p>
-  <a class="btn btn-primary cta-btn" href="/free-profile-evaluation">Get a free profile evaluation</a>
-  <a class="btn btn-outline-dark cta-btn" href="/enquiry">Enquire now</a>
-  <a class="btn btn-outline-dark cta-btn" href="tel:+916301696274">Call 6301-696274</a>
-</section>
-
+  <section class="g-section soft" *ngIf="admits > 0">
+    <div class="g-wrap">
+      <h2>Business school admits</h2>
+      <app-results-grid kind="admits"></app-results-grid>
+      <div class="g-actions" style="justify-content: center"><a class="g-btn" routerLink="/free-profile-evaluation">Review my profile</a></div>
+    </div>
+  </section>
+</main>
 <app-footer></app-footer>

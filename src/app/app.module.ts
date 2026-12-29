@@ -31,6 +31,8 @@ import { ResultsComponent } from './results/results.component';
 import { ResultsGridComponent } from './results/results-grid.component';
 import { ProfileEvaluationComponent } from './profile-evaluation/profile-evaluation.component';
 import { BlogPostComponent } from './blog/blog-post.component';
+import { DeadlinePanelComponent } from './shared/deadline-panel.component';
+import { ProgrammeComponent } from './programmes/programme.component';
 
 @NgModule({
   declarations: [
@@ -59,7 +61,9 @@ import { BlogPostComponent } from './blog/blog-post.component';
     ResultsComponent,
     ResultsGridComponent,
     ProfileEvaluationComponent,
-    BlogPostComponent
+    BlogPostComponent,
+    DeadlinePanelComponent,
+    ProgrammeComponent
   ],
   imports: [
     BrowserModule,

@@ -1,166 +1,158 @@
 <app-header></app-header>
+<main>
+  <section class="g-hero">
+    <div class="g-wrap">
+      <h1>Free MBA and master’s profile evaluation</h1>
+      <p class="g-lead">Tell us about your experience and plans. Raaj Tomar will suggest a preliminary school list, a GMAT target if relevant and what to work on next. There is no charge for this evaluation.</p>
+    </div>
+  </section>
 
-<section class="pe-hero">
-  <h1>Free MBA Profile Evaluation</h1>
-  <p>
-    Tell us about your background and goals. Raaj Tomar (IIM Ahmedabad, 15+ years of MBA admissions and GMAT
-    coaching) will review your profile and suggest a GMAT target, a B-school shortlist and next steps.
-  </p>
-</section>
-
-<div class="pe-wrap">
-  <div class="pe-done" *ngIf="done">
-    <h2>Thank you!</h2>
-    <p>We have your profile. Raaj will review it and get back to you, usually within 2 working days.</p>
-    <p>Need to talk sooner? Call or WhatsApp <a href="tel:+916301696274">6301-696274</a>.</p>
-    <button type="button" class="pe-btn light" (click)="startAgain()">Submit another profile</button>
-  </div>
-
-  <form *ngIf="!done" #f="ngForm" (ngSubmit)="submit(f)" novalidate class="pe-form">
-    <!-- hidden field for spam bots; people never see it -->
-    <input type="text" name="website" [(ngModel)]="form.website" class="pe-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-    <fieldset>
-      <legend>About you</legend>
-      <div class="grid">
-        <label>Full name *
-          <input name="name" [(ngModel)]="form.name" #name="ngModel" required maxlength="120" autocomplete="name" />
-          <small class="err" *ngIf="name.invalid && name.touched">Please enter your name.</small>
-        </label>
-        <label>Email *
-          <input name="email" type="email" [(ngModel)]="form.email" #email="ngModel" required email maxlength="160" autocomplete="email" />
-          <small class="err" *ngIf="email.invalid && email.touched">Please enter a valid email.</small>
-        </label>
-        <label>Phone / WhatsApp *
-          <input name="phone" type="tel" [(ngModel)]="form.phone" #phone="ngModel" required pattern="^\+?[0-9][0-9 ()\-]{6,24}$" autocomplete="tel" />
-          <small class="err" *ngIf="phone.invalid && phone.touched">Please enter a valid phone number.</small>
-        </label>
-        <label>City
-          <input name="city" [(ngModel)]="form.city" maxlength="80" autocomplete="address-level2" />
-        </label>
+  <section class="g-section">
+    <div class="g-wrap pe">
+      <div *ngIf="done; else formTpl" class="g-alert ok" role="status" aria-live="polite">
+        <h2>We’ve received your request</h2>
+        <p>Thank you. We’ll reply through your chosen channel ({{ form.preferred_contact === 'whatsapp' ? 'WhatsApp' : form.preferred_contact }}).</p>
+        <p *ngIf="programmeLabel">Programme: <b>{{ programmeLabel }}</b><ng-container *ngIf="schoolName">, starting from <b>{{ schoolName }}</b></ng-container>.</p>
+        <p>Next step: Raaj reviews your answers and replies with a preliminary shortlist and what to work on next.</p>
+        <div class="g-actions"><a class="g-btn ghost" routerLink="/universities">Browse schools and deadlines</a> <button type="button" class="g-btn ghost" (click)="startAgain()">Send another request</button></div>
       </div>
-    </fieldset>
 
-    <fieldset>
-      <legend>Education</legend>
-      <div class="grid">
-        <label>Degree
-          <select name="degree" [(ngModel)]="form.degree">
-            <option value="">Select</option>
-            <option *ngFor="let d of degrees" [value]="d">{{ d }}</option>
-          </select>
-        </label>
-        <label>College / university
-          <input name="college" [(ngModel)]="form.college" maxlength="160" />
-        </label>
-        <label>Graduation year
-          <input name="grad_year" [(ngModel)]="form.grad_year" #gy="ngModel" inputmode="numeric" pattern="^(19|20)[0-9]{2}$" placeholder="e.g. 2021" />
-          <small class="err" *ngIf="gy.invalid && gy.touched">Use a year like 2021.</small>
-        </label>
-      </div>
-    </fieldset>
+      <ng-template #formTpl>
+        <form id="pe-form" class="g-form" novalidate (input)="touched()" (change)="touched()" (ngSubmit)="step < 3 ? next() : submit()">
+          <p class="g-steps" aria-live="polite">Step {{ step }} of 3 · {{ step === 1 ? 'Background' : step === 2 ? 'Test and goals' : 'Your request' }}</p>
+          <div class="g-hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" [(ngModel)]="form.website" /></label></div>
 
-    <fieldset>
-      <legend>Work experience</legend>
-      <div class="grid">
-        <label>Years of full-time work
-          <select name="work_years" [(ngModel)]="form.work_years">
-            <option value="">Select</option>
-            <option *ngFor="let w of workYears" [value]="w">{{ w }}</option>
-          </select>
-        </label>
-        <label>Current role and company
-          <input name="role" [(ngModel)]="form.role" maxlength="160" placeholder="e.g. Analyst, TCS" />
-        </label>
-        <label>Industry
-          <select name="industry" [(ngModel)]="form.industry">
-            <option value="">Select</option>
-            <option *ngFor="let i of industries" [value]="i">{{ i }}</option>
-          </select>
-        </label>
-      </div>
-    </fieldset>
+          <!-- Step 1: background -->
+          <fieldset *ngIf="step === 1">
+            <legend>Your background</legend>
+            <label for="pe-name">Name</label>
+            <input id="pe-name" type="text" name="name" autocomplete="name" [(ngModel)]="form.name" [class.invalid]="errors['name']" [attr.aria-describedby]="errors['name'] ? 'e-name' : null" />
+            <div class="g-err" id="e-name" *ngIf="errors['name']">{{ errors['name'] }}</div>
 
-    <fieldset>
-      <legend>GMAT</legend>
-      <div class="grid">
-        <label>Where are you with the GMAT?
-          <select name="gmat_status" [(ngModel)]="form.gmat_status">
-            <option value="">Select</option>
-            <option value="Not started">Not started</option>
-            <option value="Preparing">Preparing</option>
-            <option value="Taken">Already taken</option>
-          </select>
-        </label>
-        <label *ngIf="form.gmat_status === 'Taken'">Your GMAT score
-          <input name="gmat_score" [(ngModel)]="form.gmat_score" #gs="ngModel" inputmode="numeric" pattern="^[2-8][0-9]{2}$" placeholder="205–805" />
-          <small class="err" *ngIf="gs.invalid && gs.touched">Scores range from 205 to 805.</small>
-        </label>
-        <label>Target score
-          <input name="target_score" [(ngModel)]="form.target_score" #ts="ngModel" inputmode="numeric" pattern="^[2-8][0-9]{2}$" placeholder="e.g. 705" />
-          <small class="err" *ngIf="ts.invalid && ts.touched">Scores range from 205 to 805.</small>
-        </label>
-        <label>Planned test month
-          <input name="test_date" type="month" [(ngModel)]="form.test_date" />
-        </label>
-      </div>
-    </fieldset>
+            <div class="g-row">
+              <div>
+                <label for="pe-degree">Degree or current qualification</label>
+                <input id="pe-degree" type="text" name="degree" placeholder="e.g. B.Tech, B.Com, final-year B.Sc" [(ngModel)]="form.degree" [class.invalid]="errors['degree']" />
+                <div class="g-err" *ngIf="errors['degree']">{{ errors['degree'] }}</div>
+              </div>
+              <div>
+                <label for="pe-work">Years of full-time work</label>
+                <select id="pe-work" name="work_years" [(ngModel)]="form.work_years" [class.invalid]="errors['work_years']">
+                  <option value="">Choose</option>
+                  <option *ngFor="let w of workYears" [value]="w">{{ w === 'Student' ? 'Still studying' : w === '0' ? 'None yet' : w }}</option>
+                </select>
+                <div class="g-err" *ngIf="errors['work_years']">{{ errors['work_years'] }}</div>
+              </div>
+            </div>
 
-    <fieldset>
-      <legend>Your goals</legend>
-      <p class="hint">Programs you are considering</p>
-      <div class="checks">
-        <label class="check" *ngFor="let p of programOptions">
-          <input type="checkbox" [checked]="isChecked('programs', p)" (change)="toggle('programs', p, $any($event.target).checked)" />
-          {{ p }}
-        </label>
-      </div>
-      <p class="hint">Where would you like to study?</p>
-      <div class="checks">
-        <label class="check" *ngFor="let c of countryOptions">
-          <input type="checkbox" [checked]="isChecked('countries', c)" (change)="toggle('countries', c, $any($event.target).checked)" />
-          {{ c }}
-        </label>
-      </div>
-      <div class="grid">
-        <label>Target schools (if any)
-          <input name="schools" [(ngModel)]="form.schools" maxlength="300" placeholder="e.g. ISB, IIM A PGPX, INSEAD" />
-        </label>
-        <label>Target intake
-          <select name="intake" [(ngModel)]="form.intake">
-            <option value="">Select</option>
-            <option *ngFor="let i of intakes" [value]="i">{{ i }}</option>
-          </select>
-        </label>
-      </div>
-    </fieldset>
+            <details class="more">
+              <summary>Add more detail <span class="opt">(optional)</span></summary>
+              <div class="g-row">
+                <div><label for="pe-college">College</label><input id="pe-college" type="text" name="college" [(ngModel)]="form.college" /></div>
+                <div><label for="pe-gy">Graduation year</label><input id="pe-gy" type="text" inputmode="numeric" name="grad_year" placeholder="2022" [(ngModel)]="form.grad_year" [class.invalid]="errors['grad_year']" /><div class="g-err" *ngIf="errors['grad_year']">{{ errors['grad_year'] }}</div></div>
+                <div><label for="pe-grades">Grades, with scale</label><input id="pe-grades" type="text" name="grades" placeholder="e.g. 8.1 / 10 or 72%" [(ngModel)]="form.grades" /></div>
+                <div><label for="pe-role">Current role</label><input id="pe-role" type="text" name="role" [(ngModel)]="form.role" /></div>
+                <div><label for="pe-emp">Employer</label><input id="pe-emp" type="text" name="employer" [(ngModel)]="form.employer" /></div>
+                <div><label for="pe-ind">Industry</label>
+                  <select id="pe-ind" name="industry" [(ngModel)]="form.industry"><option value="">Choose</option><option *ngFor="let i of industries" [value]="i">{{ i }}</option></select></div>
+                <div><label for="pe-city">City</label><input id="pe-city" type="text" name="city" autocomplete="address-level2" [(ngModel)]="form.city" /></div>
+              </div>
+            </details>
+          </fieldset>
 
-    <fieldset>
-      <legend>How can we help?</legend>
-      <div class="checks">
-        <label class="check" *ngFor="let s of serviceOptions">
-          <input type="checkbox" [checked]="isChecked('services', s)" (change)="toggle('services', s, $any($event.target).checked)" />
-          {{ s }}
-        </label>
-      </div>
-      <label>Anything else we should know?
-        <textarea name="notes" [(ngModel)]="form.notes" rows="4" maxlength="3000" placeholder="Career goals, gaps, concerns, questions"></textarea>
-      </label>
-    </fieldset>
+          <!-- Step 2: test and goals -->
+          <fieldset *ngIf="step === 2">
+            <legend>Test and goals</legend>
+            <label for="pe-ts">Where are you with the GMAT or GRE?</label>
+            <select id="pe-ts" name="test_status" [(ngModel)]="form.test_status" [class.invalid]="errors['test_status']">
+              <option value="">Choose</option><option *ngFor="let t of testStatuses" [value]="t">{{ t }}</option>
+            </select>
+            <div class="g-err" *ngIf="errors['test_status']">{{ errors['test_status'] }}</div>
 
-    <label class="check consent">
-      <input type="checkbox" name="consent" [(ngModel)]="form.consent" #consent="ngModel" required />
-      I agree to be contacted by GMATclap by phone, WhatsApp or email about my profile. *
-    </label>
-    <small class="err" *ngIf="consent.invalid && consent.touched">Please tick this box so we can contact you.</small>
+            <div class="g-row" *ngIf="form.test_status === 'GMAT taken'">
+              <div><label for="pe-ed">GMAT edition <span class="opt">(optional)</span></label>
+                <select id="pe-ed" name="gmat_edition" [(ngModel)]="form.gmat_edition"><option value="">Choose</option><option>Focus Edition (205-805)</option><option>Earlier edition (200-800)</option></select></div>
+              <div><label for="pe-gs">GMAT score <span class="opt">(optional)</span></label><input id="pe-gs" type="text" inputmode="numeric" name="gmat_score" [(ngModel)]="form.gmat_score" [class.invalid]="errors['gmat_score']" /><div class="g-err" *ngIf="errors['gmat_score']">{{ errors['gmat_score'] }}</div></div>
+            </div>
+            <div *ngIf="form.test_status === 'GRE taken'"><label for="pe-gre">GRE score <span class="opt">(optional)</span></label><input id="pe-gre" type="text" inputmode="numeric" name="gre_score" [(ngModel)]="form.gre_score" [class.invalid]="errors['gre_score']" /><div class="g-err" *ngIf="errors['gre_score']">{{ errors['gre_score'] }}</div></div>
+            <div *ngIf="form.test_status === 'Other test taken'"><label for="pe-ot">Which test and score? <span class="opt">(optional)</span></label><input id="pe-ot" type="text" name="other_test" [(ngModel)]="form.other_test" /></div>
+            <div *ngIf="tookTest"><label for="pe-rt">Planning another attempt?</label>
+              <select id="pe-rt" name="retake" [(ngModel)]="form.retake"><option value="">Choose</option><option>Yes</option><option>No</option><option>Not sure</option></select></div>
+            <div class="g-row" *ngIf="planningTest">
+              <div><label for="pe-tgt">Target score <span class="opt">(optional)</span></label><input id="pe-tgt" type="text" inputmode="numeric" name="target_score" [(ngModel)]="form.target_score" [class.invalid]="errors['target_score']" /><div class="g-err" *ngIf="errors['target_score']">{{ errors['target_score'] }}</div></div>
+              <div><label for="pe-td">Planned test month <span class="opt">(optional)</span></label><input id="pe-td" type="month" name="test_date" [(ngModel)]="form.test_date" /></div>
+            </div>
 
-    <p class="err big" *ngIf="error">{{ error }}</p>
+            <div class="g-row">
+              <div><label for="pe-prog">Programme type</label>
+                <select id="pe-prog" name="programme" [(ngModel)]="form.programme" (ngModelChange)="onProgrammeChange()" [class.invalid]="errors['programme']">
+                  <option value="">Choose</option><option *ngFor="let p of programmes" [value]="p.key">{{ p.label }}</option></select>
+                <div class="g-err" *ngIf="errors['programme']">{{ errors['programme'] }}</div></div>
+              <div><label for="pe-in">Intended intake</label>
+                <select id="pe-in" name="intake" [(ngModel)]="form.intake" [class.invalid]="errors['intake']">
+                  <option value="">Choose</option><option *ngFor="let y of intakes" [value]="y">{{ y }}</option></select>
+                <div class="g-err" *ngIf="errors['intake']">{{ errors['intake'] }}</div></div>
+            </div>
+            <div *ngIf="form.school"><label for="pe-school">School you started from</label>
+              <select id="pe-school" name="school" [(ngModel)]="form.school"><option value="">None</option><option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option></select></div>
 
-    <button type="submit" class="pe-btn" [disabled]="sending">
-      {{ sending ? 'Sending…' : 'Get my free profile evaluation' }}
-    </button>
-    <p class="privacy">We use these details only to evaluate your profile. See our <a href="/privacy-policy">privacy policy</a>.</p>
-  </form>
-</div>
+            <details class="more">
+              <summary>Add destinations and goals <span class="opt">(optional)</span></summary>
+              <p class="lab">Destinations</p>
+              <div class="g-choices">
+                <label class="g-check" *ngFor="let c of countryOptions"><input type="checkbox" [checked]="form.countries.includes(c)" (change)="toggle('countries', c, $any($event.target).checked)" /> {{ c }}</label>
+              </div>
+              <label for="pe-schools">Target schools</label><input id="pe-schools" type="text" name="schools" [(ngModel)]="form.schools" />
+              <label for="pe-goal">Career goal</label><textarea id="pe-goal" name="career_goal" rows="3" [(ngModel)]="form.career_goal"></textarea>
+            </details>
+          </fieldset>
 
+          <!-- Step 3: request -->
+          <fieldset *ngIf="step === 3">
+            <legend>Your request</legend>
+            <p class="lab">What would you like help with?</p>
+            <div class="g-choices" [class.invalid]="errors['services']">
+              <label class="g-check" *ngFor="let h of helpOptions"><input type="checkbox" [checked]="form.services.includes(h)" (change)="toggle('services', h, $any($event.target).checked)" /> {{ h }}</label>
+            </div>
+            <div class="g-err" *ngIf="errors['services']">{{ errors['services'] }}</div>
+            <p class="g-muted" *ngIf="programmeLabel">Programme: {{ programmeLabel }}. <button type="button" class="linkish" (click)="step = 2">Change</button></p>
+
+            <p class="lab">How should we reply?</p>
+            <div class="g-choices">
+              <label class="g-check"><input type="radio" name="preferred_contact" value="email" [(ngModel)]="form.preferred_contact" /> Email</label>
+              <label class="g-check"><input type="radio" name="preferred_contact" value="phone" [(ngModel)]="form.preferred_contact" /> Phone call</label>
+              <label class="g-check"><input type="radio" name="preferred_contact" value="whatsapp" [(ngModel)]="form.preferred_contact" /> WhatsApp</label>
+            </div>
+            <div class="g-err" *ngIf="errors['preferred_contact']">{{ errors['preferred_contact'] }}</div>
+            <div class="g-row">
+              <div><label for="pe-email">Email <span class="opt" *ngIf="form.preferred_contact !== 'email'">(optional)</span></label>
+                <input id="pe-email" type="email" name="email" autocomplete="email" [(ngModel)]="form.email" [class.invalid]="errors['email']" /><div class="g-err" *ngIf="errors['email']">{{ errors['email'] }}</div></div>
+              <div><label for="pe-phone">Phone, with country code <span class="opt" *ngIf="form.preferred_contact === 'email' || !form.preferred_contact">(optional)</span></label>
+                <input id="pe-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91 …" [(ngModel)]="form.phone" [class.invalid]="errors['phone']" /><div class="g-err" *ngIf="errors['phone']">{{ errors['phone'] }}</div></div>
+            </div>
+
+            <details class="more">
+              <summary>Tell us more <span class="opt">(optional)</span></summary>
+              <div class="g-row">
+                <div><label for="pe-prev">Applied to business school before?</label><select id="pe-prev" name="previous_apps" [(ngModel)]="form.previous_apps"><option value="">Choose</option><option>No</option><option>Yes</option></select></div>
+                <div><label for="pe-nd">Your next deadline</label><input id="pe-nd" type="text" name="next_deadline" placeholder="e.g. ISB Round 3" [(ngModel)]="form.next_deadline" /></div>
+              </div>
+              <label for="pe-concern">Your main concern</label><textarea id="pe-concern" name="concern" rows="3" [(ngModel)]="form.concern"></textarea>
+            </details>
+
+            <label class="g-check consent"><input type="checkbox" name="consent" [(ngModel)]="form.consent" /> I agree that GMATclap may contact me about this evaluation using my preferred channel.</label>
+            <div class="g-err" *ngIf="errors['consent']">{{ errors['consent'] }}</div>
+            <p class="g-muted">We use these details only to reply to this request. See our <a routerLink="/privacy-policy">privacy notice</a>.</p>
+          </fieldset>
+
+          <div class="g-alert err" role="alert" *ngIf="failed">{{ failed }}</div>
+          <div class="g-sticky-actions g-actions">
+            <button type="button" class="g-btn ghost" *ngIf="step > 1" (click)="back()">Back</button>
+            <button type="submit" class="g-btn" [disabled]="sending">{{ step < 3 ? 'Continue' : (sending ? 'Sending…' : 'Request my free evaluation') }}</button>
+          </div>
+        </form>
+      </ng-template>
+    </div>
+  </section>
+</main>
 <app-footer></app-footer>

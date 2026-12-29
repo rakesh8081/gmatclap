@@ -1,175 +1,35 @@
-<nav
-  class="navbar navbar-expand-lg navbar-light bg-light justify-content-center"
->
-  <a class="navbar-brand" routerLink="/">
-    <img src="assets/images/logoo.png" alt="GMATclap" style="width: 100px" />
-  </a>
-  <button
-    class="navbar-toggler"
-    type="button"
-    data-toggle="collapse"
-    data-target="#navbarNavDropdown"
-    aria-controls="navbarNavDropdown"
-    aria-expanded="false"
-    aria-label="Toggle navigation"
-  >
-    <span class="navbar-toggler-icon"></span>
-  </button>
-  <div class="collapse navbar-collapse text-center" id="navbarNavDropdown">
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/"
-          style="font-size: 18px; font-weight: bold"
-          >HOME</a
-        >
-      </li>
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/about"
-          style="font-size: 18px; font-weight: bold"
-          >ABOUT US</a
-        >
-      </li>
-
-      <li class="nav-item dropdown" #gmatDropdown>
-        <a
-          class="nav-link dropdown"
-          id="navbarDropdown"
-          role="button"
-          aria-haspopup="true"
-          aria-expanded="false"
-          (mouseenter)="showDropdown(gmatDropdownMenu)"
-          (mouseleave)="hideDropdown(gmatDropdownMenu)"
-          style="font-size: 18px; font-weight: bold"
-          (click)="navigateToGmat()"
-        >
-          GMAT
-        </a>
-        <div
-          class="dropdown-menu"
-          #gmatDropdownMenu
-          (mouseenter)="showDropdown(gmatDropdownMenu)"
-          (mouseleave)="hideDropdown(gmatDropdownMenu)"
-        >
-          <a
-            class="dropdown-item"
-            routerLink="/gmatofferings"
-            style="display: flex; justify-content: center"
-            >GMAT OFFERINGS</a
-          >
-          <a
-            class="dropdown-item"
-            routerLink="/gmatstructure"
-            style="display: flex; justify-content: center"
-            >GMAT STRUCTURE</a
-          >
-          <a
-            class="dropdown-item"
-            routerLink="/pedagogy"
-            style="display: flex; justify-content: center"
-            >GMAT PEDAGOGY</a
-          >
-          <a
-            class="dropdown-item"
-            routerLink="/gmatquestions"
-            style="display: flex; justify-content: center"
-            >GMAT QUESTIONS</a
-          >
-        </div>
-      </li>
-
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/blog"
-          style="font-size: 18px; font-weight: bold"
-          >BLOG</a
-        >
-      </li>
-
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          routerLink="/results"
-          style="font-size: 18px; font-weight: bold"
-          >RESULTS</a
-        >
-      </li>
-
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          href="https://prepclap.tcyonline.com/login"
-          target="_blank"
-          rel="noopener"
-          title="Opens the GMATclap online test portal in a new tab"
-          style="font-size: 18px; font-weight: bold"
-          >ONLINE TEST</a
-        >
-      </li>
-
-      
-
-      <li class="nav-item dropdown" #admissionDropdown>
-        <a
-          class="nav-link dropdown"
-          id="navbarDropdown"
-          role="button"
-          aria-haspopup="true"
-          aria-expanded="false"
-          (mouseenter)="showDropdown(admissionDropdownMenu)"
-          (mouseleave)="hideDropdown(admissionDropdownMenu)"
-          style="font-size: 18px; font-weight: bold"
-          (click)="navigateToAdmission()"
-        >
-          ADMISSION CONSULTING
-        </a>
-        <div
-          class="dropdown-menu"
-          #admissionDropdownMenu
-          (mouseenter)="showDropdown(admissionDropdownMenu)"
-          (mouseleave)="hideDropdown(admissionDropdownMenu)"
-        >
-          <a
-            class="dropdown-item"
-            routerLink="/admission"
-            style="display: flex; justify-content: center"
-            >ADMISSION CONSULTING</a
-          >
-          <a
-            class="dropdown-item"
-            routerLink="/universities"
-            style="display: flex; justify-content: center"
-            >TOP UNIVERSITIES</a
-          >
-          <a
-            class="dropdown-item"
-            routerLink="/free-profile-evaluation"
-            style="display: flex; justify-content: center"
-            >FREE PROFILE EVALUATION</a
-          >
-        </div>
-      </li>
-    </ul>
-    <ul class="navbar-nav ml-auto">
-      <!-- //Utilizing ml-auto to push elements to the right -->
-      <li class="nav-item">
-        <a
-          class="nav-link"
-          href="/enquiry"
-          style="
-            font-weight: bold;
-            background-color: #aa2222;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 4px;
-          "
-          >ENQUIRY NOW</a
-        >
-      </li>
-    </ul>
+<div class="g-staging" *ngIf="staging">Staging preview: not the live site. Use made-up details in forms; they go to a test inbox.</div>
+<header class="site-header">
+  <div class="bar g-wrap">
+    <a class="logo" routerLink="/" aria-label="GMATclap home">
+      <img src="assets/images/logoo.png" alt="GMATclap" width="100" height="45" />
+    </a>
+    <a class="cta-mobile" routerLink="/free-profile-evaluation">Free evaluation</a>
+    <button type="button" class="menu-btn" (click)="mobileOpen = !mobileOpen" [attr.aria-expanded]="mobileOpen" aria-controls="site-nav">
+      {{ mobileOpen ? 'Close' : 'Menu' }}
+    </button>
+    <nav id="site-nav" class="nav" [class.show]="mobileOpen" aria-label="Main">
+      <ul class="top">
+        <li *ngFor="let m of menus" class="item" [class.open]="open === m.key">
+          <ng-container *ngIf="m.links.length; else plain">
+            <span class="group">
+              <a *ngIf="m.path" class="top-link" [routerLink]="m.path">{{ m.label }}</a>
+              <button type="button" class="disclose" (click)="toggle(m.key)" [attr.aria-expanded]="open === m.key"
+                [attr.aria-controls]="'menu-' + m.key" [attr.aria-label]="m.path ? m.label + ' pages' : null">
+                <span *ngIf="!m.path">{{ m.label }}</span><span class="caret" aria-hidden="true">▾</span>
+              </button>
+            </span>
+            <ul class="sub" [id]="'menu-' + m.key" [hidden]="open !== m.key">
+              <li *ngFor="let l of m.links"><a [routerLink]="l.path" [fragment]="l.fragment">{{ l.label }}</a></li>
+            </ul>
+          </ng-container>
+          <ng-template #plain><a class="top-link" [routerLink]="m.path">{{ m.label }}</a></ng-template>
+        </li>
+      </ul>
+      <div class="util">
+        <a class="test" [href]="contact.testPortal" target="_blank" rel="noopener" title="Opens the GMATclap online test portal in a new tab">Online Test</a>
+        <a class="g-btn cta" routerLink="/free-profile-evaluation">Free profile evaluation</a>
+      </div>
+    </nav>
   </div>
-</nav>
+</header>

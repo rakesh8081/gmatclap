@@ -1,0 +1,56 @@
+# Staging build for Release 1 work (branch names starting with "release-").
+# Builds the site with the staging configuration (shows items that still need approval, with a yellow label)
+# and publishes it to the `staging-deploy` branch. Nothing is uploaded to www.gmatclap.com.
+# To view it, point a test subdomain's Git deploy (Hostinger: Websites > Advanced > Git) at the
+# `staging-deploy` branch. It sends no search-engine signals and no notification emails.
+name: Staging build
+
+on:
+  push:
+    branches: ['release-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build blog posts
+        run: |
+          pip install --quiet markdown pyyaml
+          python3 scripts/build_blog.py
+      - name: Build Angular (staging configuration)
+        run: npx ng build --configuration staging
+      - name: Check PHP files
+        run: for f in backend/api/*.php; do php -l "$f"; done
+      - name: Assemble staging site
+        run: |
+          mkdir -p out/api
+          cp -r dist/gmatclap/browser/. out/
+          cp -r backend/api/. out/api/
+          cp deploy/.htaccess.staging out/.htaccess
+          printf 'User-agent: *\nDisallow: /\n' > out/robots.txt
+          for r in $(cat prerender-routes.txt); do test -f "out$r/index.html" || { echo "missing pre-rendered $r"; exit 1; }; done
+      - name: Publish to staging-deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: staging-deploy
+          publish_dir: ./out
+          force_orphan: true
+          enable_jekyll: true
+          user_name: github-actions[bot]
+          user_email: 41898299+github-actions[bot]@users.noreply.github.com
+          commit_message: "Staging build from ${{ github.sha }}"

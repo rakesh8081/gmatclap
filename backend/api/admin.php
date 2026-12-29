@@ -97,19 +97,19 @@ if ($loggedIn && $post && $action === 'logout') {
 if ($loggedIn) {
     if ($action === 'export') {
         if ($view === 'profiles') {
-            $head = array_merge(['ID', 'Date (IST)'], array_values(PROFILE_FIELDS), array_values(ATTRIBUTION_FIELDS), ['Status']);
+            $head = array_merge(['ID', 'Date (IST)'], array_values(PROFILE_FIELDS), array_values(ATTRIBUTION_FIELDS), ['Status', 'Request ID', 'Consent version', 'Email sent']);
             $rows = [];
-            foreach (db()->query('SELECT id, created_at, data, status FROM profiles ORDER BY id DESC') as $r) {
+            foreach (db()->query('SELECT id, created_at, data, status, request_id, consent_version, notified FROM profiles ORDER BY id DESC') as $r) {
                 $d = json_decode($r['data'], true) ?: [];
                 $row = [$r['id'], $r['created_at']];
                 foreach (array_keys(PROFILE_FIELDS) as $k) $row[] = $d[$k] ?? '';
                 foreach (array_keys(ATTRIBUTION_FIELDS) as $k) $row[] = $d[$k] ?? '';
-                $row[] = $r['status'];
+                array_push($row, $r['status'], $r['request_id'], $r['consent_version'], $r['notified']);
                 $rows[] = $row;
             }
         } else {
-            $head = array_merge(['ID', 'Date (IST)', 'Name', 'Email', 'Phone', 'City', 'Query', 'Page'], array_values(ATTRIBUTION_FIELDS), ['Status']);
-            $rows = db()->query('SELECT id, created_at, name, email, phone, city, queries, source, ' . implode(', ', array_keys(ATTRIBUTION_FIELDS)) . ', status FROM enquiries ORDER BY id DESC')->fetchAll();
+            $head = array_merge(['ID', 'Date (IST)', 'Name', 'Email', 'Phone', 'City', 'Query', 'Page'], array_values(ATTRIBUTION_FIELDS), ['Status', 'Request ID', 'Form', 'Service', 'Queue', 'Selections', 'Reply by', 'Consent version', 'Email sent']);
+            $rows = db()->query('SELECT id, created_at, name, email, phone, city, queries, source, ' . implode(', ', array_keys(ATTRIBUTION_FIELDS)) . ', status, request_id, form, service, queue, selections, preferred_contact, consent_version, notified FROM enquiries ORDER BY id DESC')->fetchAll();
         }
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename="gmatclap-' . $view . '-' . date('Y-m-d') . '.csv"');
@@ -122,6 +122,11 @@ if ($loggedIn) {
             fputcsv($out, $r);
         }
         exit;
+    }
+    if ($post && $action === 'retry_mail') {
+        check_csrf($csrf);
+        $n = retry_failed_notifications(20);
+        $msg = $n . ' notification email(s) re-sent.';
     }
     if ($post && in_array($action, ['status', 'delete', 'password'], true)) {
         check_csrf($csrf);
@@ -208,6 +213,7 @@ if (!$loggedIn) {
 
 $q = clean($_GET['q'] ?? '', 100);
 $fs = clean($_GET['status'] ?? '', 20);
+$fq = in_array($_GET['queue'] ?? '', ['admissions', 'gmat', 'general'], true) ? $_GET['queue'] : '';
 $where = [];
 $args = [];
 if ($q !== '') {
@@ -217,6 +223,10 @@ if ($q !== '') {
 if ($fs !== '') {
     $where[] = 'status = ?';
     $args[] = $fs;
+}
+if ($fq !== '' && $view === 'enquiries') {
+    $where[] = ($fq === 'general' ? "(queue = ? OR queue IS NULL)" : 'queue = ?');
+    $args[] = $fq;
 }
 $sql = "SELECT * FROM $table" . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY id DESC LIMIT 500';
 $st = db()->prepare($sql);
@@ -238,14 +248,22 @@ page_top($view === 'profiles' ? 'Profile evaluations' : 'Enquiries');
 echo '<header><h1>GMATclap admin</h1><a class="btn light" href="?' . $vq . 'action=export">Download spreadsheet (CSV)</a>';
 echo '<form method="post"><input type="hidden" name="csrf" value="' . h($csrf) . '"><input type="hidden" name="action" value="logout"><button class="light">Log out</button></form></header><main>';
 $tab = fn(string $v, string $label) => '<a class="tab' . ($view === $v ? ' on' : '') . '" href="' . h($self) . ($v === 'profiles' ? '?view=profiles' : '') . '">' . $label . ($view !== $v && $otherNew > 0 ? ' <span class="badge">' . $otherNew . ' new</span>' : '') . '</a>';
-echo '<nav class="tabs">' . $tab('enquiries', 'Enquiries') . $tab('profiles', 'Profile evaluations') . '</nav>';
+echo '<nav class="tabs">' . $tab('enquiries', 'Enquiries') . $tab('profiles', 'Profile evaluations') . '<a class="tab" href="/api/admin-deadlines.php">MBA deadlines</a></nav>';
+$failed = (int)db()->query("SELECT (SELECT COUNT(*) FROM enquiries WHERE notified = 'failed') + (SELECT COUNT(*) FROM profiles WHERE notified = 'failed')")->fetchColumn();
+if ($failed > 0) echo '<div class="err">' . $failed . ' saved request(s) have no notification email yet. <form method="post" style="display:inline"><input type="hidden" name="csrf" value="' . h($csrf) . '"><input type="hidden" name="action" value="retry_mail"><button class="small">Retry emails</button></form></div>';
 if ($msg) echo '<div class="msg">' . h($msg) . '</div>';
 if ($err) echo '<div class="err">' . h($err) . '</div>';
 echo '<div class="stats" style="margin-bottom:16px"><div class="stat"><b>' . $counts['total'] . '</b>total</div><div class="stat"><b>' . $counts['new'] . '</b>new (not contacted)</div><div class="stat"><b>' . $counts['week'] . '</b>last 7 days</div></div>';
 
 echo '<form class="bar" method="get">' . ($view === 'profiles' ? '<input type="hidden" name="view" value="profiles">' : '') . '<input name="q" placeholder="Search name, email, phone, city, query" value="' . h($q) . '"><select name="status"><option value="">All statuses</option>';
 foreach ($statuses as $s) echo '<option' . ($fs === $s ? ' selected' : '') . '>' . h($s) . '</option>';
-echo '</select><button>Search</button>' . ($q !== '' || $fs !== '' ? ' <a href="' . h($self) . ($view === 'profiles' ? '?view=profiles' : '') . '">Clear</a>' : '') . '</form>';
+echo '</select>';
+if ($view === 'enquiries') {
+    echo '<select name="queue"><option value="">All queues</option>';
+    foreach (['admissions' => 'Admissions', 'gmat' => 'GMAT classes', 'general' => 'General'] as $k => $l) echo '<option value="' . $k . '"' . ($fq === $k ? ' selected' : '') . '>' . $l . '</option>';
+    echo '</select>';
+}
+echo '<button>Search</button>' . ($q !== '' || $fs !== '' ? ' <a href="' . h($self) . ($view === 'profiles' ? '?view=profiles' : '') . '">Clear</a>' : '') . '</form>';
 
 if (!$rows) {
     echo '<div class="card">No enquiries ' . ($q !== '' || $fs !== '' ? 'match this search.' : 'yet. ' . ($view === 'profiles' ? 'Requests from the Free Profile Evaluation page will appear here.' : 'New ones from the Enquiry and Contact Us forms will appear here.')) . '</div>';
@@ -265,8 +283,8 @@ if (!$rows) {
             $sum = array_filter([
                 trim(($d['degree'] ?? '') . (($d['college'] ?? '') !== '' ? ', ' . $d['college'] : '')),
                 ($d['work_years'] ?? '') !== '' ? $d['work_years'] . ' yrs exp' . (($d['industry'] ?? '') !== '' ? ' · ' . $d['industry'] : '') : '',
-                ($d['gmat_status'] ?? '') !== '' ? 'GMAT: ' . $d['gmat_status'] . (($d['gmat_score'] ?? '') !== '' ? ' ' . $d['gmat_score'] : '') . (($d['target_score'] ?? '') !== '' ? ' (target ' . $d['target_score'] . ')' : '') : '',
-                $d['programs'] ?? '',
+                ($d['test_status'] ?? $d['gmat_status'] ?? '') !== '' ? 'Test: ' . ($d['test_status'] ?? $d['gmat_status']) . (($d['gmat_score'] ?? '') !== '' ? ' ' . $d['gmat_score'] : '') . (($d['target_score'] ?? '') !== '' ? ' (target ' . $d['target_score'] . ')' : '') : '',
+                $d['programme'] ?? $d['programs'] ?? '',
                 ($d['intake'] ?? '') !== '' ? 'Intake ' . $d['intake'] : '',
             ], fn($x) => $x !== '');
             echo '<td class="q">' . h(implode("\n", $sum)) . '<details><summary>All details</summary><table class="kv">';
@@ -277,7 +295,12 @@ if (!$rows) {
             }
             echo '</table></details></td>';
         } else {
-            echo '<td class="q">' . h($r['queries']) . '</td>';
+            $sel = json_decode((string)($r['selections'] ?? ''), true) ?: [];
+            $tag = ($r['service'] ?? '') !== '' ? '<span class="pill">' . h(SERVICE_LABELS[$r['service']] ?? $r['service']) . '</span> ' : '';
+            foreach ($sel as $k => $v) $tag .= '<span class="pill">' . h($k . ': ' . $v) . '</span> ';
+            if (($r['preferred_contact'] ?? '') !== '') $tag .= '<span class="pill">reply by ' . h($r['preferred_contact']) . '</span> ';
+            if (($r['notified'] ?? '') === 'failed') $tag .= '<span class="pill s-new">email not sent</span>';
+            echo '<td class="q">' . ($tag !== '' ? $tag . "\n" : '') . h($r['queries']) . '</td>';
         }
         echo '<td><form method="post"><input type="hidden" name="csrf" value="' . h($csrf) . '"><input type="hidden" name="view" value="' . $view . '"><input type="hidden" name="action" value="status"><input type="hidden" name="id" value="' . (int)$r['id'] . '">';
         echo '<select name="status" onchange="this.form.submit()" class="s-' . h(str_replace(' ', '.', $r['status'])) . '">';

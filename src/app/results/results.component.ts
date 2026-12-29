@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
-import { RESULTS_YEAR } from './results.data';
+import { publishedResults } from './results.data';
 
 @Component({
   selector: 'app-results',
@@ -8,14 +7,7 @@ import { RESULTS_YEAR } from './results.data';
   styleUrls: ['./results.component.css'],
 })
 export class ResultsComponent {
-  year = RESULTS_YEAR;
-
-  constructor(title: Title, meta: Meta) {
-    title.setTitle('GMAT Results & Admits | GMATclap');
-    meta.updateTag({
-      name: 'description',
-      content:
-        'GMATclap student results: GMAT scores up to 750 and admits to Harvard Business School, HEC Paris, NTU Singapore and ISB.',
-    });
-  }
+  // Title and description come from the route (app-routing.module.ts).
+  readonly scores = publishedResults().filter((r) => r.score).length;
+  readonly admits = publishedResults().filter((r) => !r.score && r.school).length;
 }
