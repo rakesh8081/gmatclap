@@ -34,4 +34,4 @@ Not built (kept unpublished as the brief asks): checkout, uploads, the ₹4,900 
 ## Release and rollback
 1. Hostinger backup of files + `domains/gmatclap.com/gmatclap-data/` (enquiry database).
 2. Merge `release-1` into `main` (deploys). The database gains columns and tables automatically; old rows are untouched.
-3. Rollback: revert the merge commit on `main` (redeploys the previous build), or redeploy branch `backup-live-2026-12-27` style snapshot from `deploy`. New columns/tables are ignored by the old code.
+3. Rollback: revert the merge commit on `main` (redeploys the previous build). The `deploy` branch keeps every past build for reference. New columns/tables are ignored by the old code.
