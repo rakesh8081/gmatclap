@@ -33,7 +33,7 @@
       </div>
 
       <ul class="dir" *ngIf="rows.length">
-        <li *ngFor="let x of rows; trackBy: track" class="row" [class.open]="openId === x.school.id" [id]="'school-' + x.school.id">
+        <li *ngFor="let x of rows; trackBy: track" class="srow" [class.open]="openId === x.school.id" [id]="'school-' + x.school.id">
           <div class="top">
             <a class="name" [href]="x.school.deadlineSource" target="_blank" rel="noopener">{{ x.school.name }}<span class="sr"> (official page, opens in a new tab)</span></a>
             <span class="date" *ngIf="x.next; else noDate">{{ x.next.local }}</span>

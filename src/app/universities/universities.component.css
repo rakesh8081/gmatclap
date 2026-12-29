@@ -2,7 +2,7 @@
 .filters label { margin-top: 0; }
 .clear { padding-top: 10px; }
 .dir { list-style: none; padding: 0; margin: 0; border-top: 1px solid #dfe3ea; }
-.row { padding: 14px 0; border-bottom: 1px solid #dfe3ea; }
+.srow { padding: 14px 0; border-bottom: 1px solid #dfe3ea; }
 .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 .name { font-weight: 700; color: #13213c; font-size: 18px; }
 .date { font-weight: 700; color: #a41212; text-align: right; margin-left: auto; }
