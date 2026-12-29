@@ -54,7 +54,7 @@ const PROGRAMME = ['mba', 'mim', 'finance', 'business-analytics', 'undecided'];
 const HELP = ['Choosing schools', 'Profile and career story', 'GMAT or GRE preparation', 'Essay and résumé review', 'Interview preparation'];
 
 $y = (int)date('Y');
-$intakes = array_merge(array_map('strval', range($y, $y + 3)), ['Not decided']);
+$intakes = array_merge(array_map('strval', range($y, $y + 4)), ['Not decided']);
 
 $legacy = !isset($in['test_status']) && isset($in['gmat_status']);
 

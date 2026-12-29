@@ -57,7 +57,8 @@ export class ProfileEvaluationComponent implements OnInit {
   private requestId = newRequestId();
 
   constructor(private http: HttpClient, private route: ActivatedRoute, private analytics: AnalyticsService) {
-    const y = new Date().getFullYear();
+    // Rolling intakes: from September the current year's intakes have mostly closed, so start at next year.
+    const now = new Date(), y = now.getFullYear() + (now.getMonth() >= 8 ? 1 : 0);
     this.intakes = [y, y + 1, y + 2, y + 3].map(String).concat('Not decided');
   }
 
