@@ -5,11 +5,11 @@
 .logo img { display: block; width: 40px; height: 40px; }
 .word { font-weight: 800; font-size: 25px; letter-spacing: -0.5px; color: #1f1d1d; line-height: 1; white-space: nowrap; }
 .word .r { color: #c1121f; }
-.nav { display: flex; align-items: center; flex: 1; gap: 12px; flex-wrap: nowrap; }
+.nav { display: flex; align-items: center; flex: 1; gap: 8px; flex-wrap: nowrap; min-width: 0; }
 ul { list-style: none; margin: 0; padding: 0; }
 .top { display: flex; gap: 2px; flex: 1; justify-content: center; }
 .item { position: relative; }
-.top-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 8px; color: #13213c; font-weight: 600;
+.top-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 8px 6px; color: #13213c; font-weight: 600;
   font-size: 15px; background: none; border: 0; cursor: pointer; text-decoration: none; white-space: nowrap; }
 .top-link:hover { color: #a41212; }
 .caret { font-size: 12px; }
@@ -18,12 +18,12 @@ ul { list-style: none; margin: 0; padding: 0; }
 .sub a { display: block; padding: 11px 16px; color: #13213c; text-decoration: none; min-height: 44px; }
 .sub a:hover { background: #f5f7fa; color: #a41212; }
 .util { display: flex; align-items: center; gap: 8px; }
-.test, .wa { color: #13213c; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 8px; min-height: 44px; display: inline-flex; align-items: center; }
+.test, .wa { color: #13213c; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; }
 .wa { color: #128c4a; }
 .cta { white-space: nowrap; }
 .cta-mobile { display: none; color: #a41212; font-weight: 700; text-decoration: underline; min-height: 44px; align-items: center; margin-left: auto; }
 .menu-btn { display: none; min-height: 44px; padding: 8px 16px; border: 1px solid #13213c; border-radius: 6px; background: #fff; color: #13213c; font-weight: 600; }
-@media (max-width: 1220px) {
+@media (max-width: 1300px) {
   .menu-btn { display: inline-block; }
   .cta-mobile { display: inline-flex; }
   .bar { flex-wrap: wrap; }
