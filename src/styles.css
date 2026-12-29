@@ -65,3 +65,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .g-alert.ok { background: var(--g-ok); color: #135a2c; }
 .g-sticky-actions { position: sticky; bottom: 0; background: #fff; padding: 12px 0; border-top: 1px solid var(--g-line); margin-top: 18px; }
 .g-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* A section that only holds the deadlines panel disappears while no date is verified. */
+.g-dl-wrap:not(:has(.h)) { display: none; }
+.g-btn.wa { background: #fff; color: #128c4a !important; border-color: #128c4a; }
+.g-btn.wa:hover { background: #effaf3; }
+.g-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.g-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--g-line); border-radius: 99px; color: var(--g-navy) !important; font-weight: 600; text-decoration: none !important; background: #fff; }
+.g-chip:hover { border-color: var(--g-red); }
+.g-section.tint { background: #fdf5f5; }
+.g-section.navy { background: var(--g-navy); color: #fff; }
+.g-section.navy h2 { color: #fff; }

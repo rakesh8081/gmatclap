@@ -30,7 +30,7 @@ export const TOPICS: BlogTopic[] = [
   { topic: 'phd', name: 'PhD', group: 'Programs' },
   { topic: 'mba-essay', name: 'MBA essay', group: 'Applications' },
   { topic: 'scholarship', name: 'Scholarship', group: 'Applications' },
-  { topic: 'admission-consulting-faq', name: 'Admission consulting FAQ', group: 'Applications' },
+  { topic: 'admission-consulting-faq', name: 'Admissions consulting FAQ', group: 'Applications' },
   { topic: 'success-story', name: 'Success story', group: 'Applications' },
   { topic: 'finance', name: 'Finance', group: 'Careers' },
   { topic: 'consulting', name: 'Consulting', group: 'Careers' },

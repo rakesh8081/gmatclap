@@ -4,9 +4,13 @@
 
 export const CONTACT = {
   email: 'gmatclap@gmail.com',
-  phoneDisplay: '+91 6301-696274',
+  phoneDisplay: '+91 63016 96274',
   phoneHref: 'tel:+916301696274',
   site: 'www.gmatclap.com',
+  // WhatsApp chat with a prefilled first message (Raaj's change request, 29 Dec 2026).
+  whatsapp: 'https://wa.me/916301696274?text=' + encodeURIComponent('May I know some more information about it?'),
+  demoPath: '/enquiry',
+  demoQuery: { service: 'demo' } as Record<string, string>,
   testPortal: 'https://prepclap.tcyonline.com/login', // student online test portal: keep working
 };
 

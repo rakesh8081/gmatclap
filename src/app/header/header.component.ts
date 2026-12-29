@@ -7,9 +7,8 @@ import { STAGING } from '../release.config';
 interface MenuLink { label: string; path: string; fragment?: string; query?: Record<string, string>; }
 interface Menu { key: string; label: string; path?: string; links: MenuLink[]; }
 
-// Shared site menu (Release 1). Each group with a list has its own disclosure button, so the
-// group name can still be a normal link (MBA, Masters). Works with keyboard: Enter/Space opens,
-// Escape closes, Tab moves through the links.
+// Shared site menu. Each group is one button that opens its list (the list starts with the group's
+// overview page), so every row is a single tap target. Keyboard: Enter/Space opens, Escape closes.
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
@@ -28,19 +27,19 @@ export class HeaderComponent {
       { label: 'How we teach', path: '/pedagogy' },
       { label: 'Practice', path: '/gmatquestions' },
     ] },
-    { key: 'mba', label: 'MBA', path: '/mba', links: [
+    { key: 'mba', label: 'MBA', links: [
       { label: 'MBA overview', path: '/mba' },
       { label: 'Full-time MBA', path: '/mba/full-time' },
       { label: 'MBA or MiM?', path: '/mba', fragment: 'mba-vs-mim' },
     ] },
-    { key: 'masters', label: 'Masters', path: '/masters', links: [
-      { label: 'Masters overview', path: '/masters' },
+    { key: 'masters', label: 'Master’s', links: [
+      { label: 'Master’s overview', path: '/masters' },
       { label: 'Master in Management (MiM)', path: '/masters/mim' },
       { label: 'Master’s in Finance', path: '/masters/finance' },
       { label: 'Master’s in Business Analytics', path: '/masters/business-analytics' },
     ] },
     { key: 'schools', label: 'Business Schools', path: '/universities', links: [] },
-    { key: 'admission', label: 'Admission Consulting', links: [
+    { key: 'admission', label: 'Admissions Consulting', links: [
       { label: 'Overview', path: '/admission' },
       { label: 'ISB', path: '/admission', fragment: 'isb' },
       { label: 'MBA deadlines', path: '/universities' },

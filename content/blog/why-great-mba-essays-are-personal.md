@@ -374,4 +374,4 @@ And when your essay succeeds in doing that, it becomes much more than an applica
 
 **GMATclap | Your Study Abroad Partner** MBA Admissions Consulting | Essay Strategy | Profile Building | Interview Preparation
 
-📩 [**gmatclap@gmail.com**](mailto:gmatclap@gmail.com) 📞 +91 6301-696274
+📩 [**gmatclap@gmail.com**](mailto:gmatclap@gmail.com) 📞 +91 63016 96274

@@ -11,7 +11,10 @@ export type ResultStatus = 'draft' | 'verified' | 'approved' | 'published';
 export interface StudentResult {
   status: ResultStatus;
   service?: 'GMAT coaching' | 'Admissions consulting' | 'GMAT coaching and admissions consulting';
-  exam?: string;         // e.g. 'GMAT Focus Edition, 2025' once confirmed
+  exam?: string;         // e.g. 'GMAT Focus Edition' once confirmed
+  year?: number;         // year of the score or admit, once confirmed
+  quote?: string;        // one line from the student, with their written permission
+  logo?: string;         // school logo file in assets/images/schools/, only where the school permits it
   name: string;
   score?: number;        // GMAT score; leave out when the result is an admit only
   background?: string;   // education / work experience

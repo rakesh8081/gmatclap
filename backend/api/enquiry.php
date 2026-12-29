@@ -99,7 +99,7 @@ $st = $pdo->prepare("SELECT SUM(email = ? AND email <> ''), SUM(phone = ? AND ph
 $st->execute([$e['email'], $e['phone'], $ip, $since]);
 [$byEmail, $byPhone, $byIp] = array_map('intval', $st->fetch(PDO::FETCH_NUM) ?: [0, 0, 0]);
 if ($byEmail >= 3 || $byPhone >= 3 || $byIp >= 10) {
-    json_out(429, ['ok' => false, 'error' => 'Too many enquiries. Please try again later or call +91 6301-696274.']);
+    json_out(429, ['ok' => false, 'error' => 'Too many enquiries. Please try again later or call +91 63016 96274.']);
 }
 
 $ref = (string)($_SERVER['HTTP_REFERER'] ?? '');

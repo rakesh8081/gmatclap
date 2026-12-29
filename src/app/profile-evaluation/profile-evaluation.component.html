@@ -146,7 +146,7 @@
           </fieldset>
 
           <div class="g-alert err" role="alert" *ngIf="failed">{{ failed }}</div>
-          <div class="g-sticky-actions g-actions">
+          <div class="g-actions form-actions">
             <button type="button" class="g-btn ghost" *ngIf="step > 1" (click)="back()">Back</button>
             <button type="submit" class="g-btn" [disabled]="sending">{{ step < 3 ? 'Continue' : (sending ? 'Sending…' : 'Request my free evaluation') }}</button>
           </div>

@@ -84,3 +84,7 @@
   color: rgb(164, 18, 18);
   margin: 0;
 }
+
+.year { font-weight: 700; color: #13213c; margin: 2px 0; }
+.logo { display: block; margin: 6px auto; height: 28px; width: auto; }
+.quote { font-style: italic; font-size: 14px; color: #33405a; margin: 8px 0 0; }

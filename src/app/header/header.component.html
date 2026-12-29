@@ -2,7 +2,8 @@
 <header class="site-header">
   <div class="bar g-wrap">
     <a class="logo" routerLink="/" aria-label="GMATclap home">
-      <img src="assets/images/logoo.png" alt="GMATclap" width="100" height="45" />
+      <img src="assets/images/logo-mark.png" alt="" width="40" height="40" />
+      <span class="word" aria-hidden="true"><span class="r">GMAT</span>clap</span>
     </a>
     <a class="cta-mobile" routerLink="/free-profile-evaluation">Free evaluation</a>
     <button type="button" class="menu-btn" (click)="mobileOpen = !mobileOpen" [attr.aria-expanded]="mobileOpen" aria-controls="site-nav">
@@ -12,13 +13,9 @@
       <ul class="top">
         <li *ngFor="let m of menus" class="item" [class.open]="open === m.key">
           <ng-container *ngIf="m.links.length; else plain">
-            <span class="group">
-              <a *ngIf="m.path" class="top-link" [routerLink]="m.path">{{ m.label }}</a>
-              <button type="button" class="disclose" (click)="toggle(m.key)" [attr.aria-expanded]="open === m.key"
-                [attr.aria-controls]="'menu-' + m.key" [attr.aria-label]="m.path ? m.label + ' pages' : null">
-                <span *ngIf="!m.path">{{ m.label }}</span><span class="caret" aria-hidden="true">▾</span>
-              </button>
-            </span>
+            <button type="button" class="top-link" (click)="toggle(m.key)" [attr.aria-expanded]="open === m.key" [attr.aria-controls]="'menu-' + m.key">
+              {{ m.label }}<span class="caret" aria-hidden="true">▾</span>
+            </button>
             <ul class="sub" [id]="'menu-' + m.key" [hidden]="open !== m.key">
               <li *ngFor="let l of m.links"><a [routerLink]="l.path" [fragment]="l.fragment">{{ l.label }}</a></li>
             </ul>
@@ -28,6 +25,7 @@
       </ul>
       <div class="util">
         <a class="test" [href]="contact.testPortal" target="_blank" rel="noopener" title="Opens the GMATclap online test portal in a new tab">Online Test</a>
+        <a class="wa" [href]="contact.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
         <a class="g-btn cta" routerLink="/free-profile-evaluation">Free profile evaluation</a>
       </div>
     </nav>

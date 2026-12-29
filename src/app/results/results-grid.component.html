@@ -26,6 +26,9 @@
     <p class="school" *ngIf="r.school">
       <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Admit: {{ r.school }}
     </p>
+    <p class="year" *ngIf="r.year">{{ r.year }}</p>
+    <img *ngIf="r.logo" class="logo" [src]="'assets/images/schools/' + r.logo" [alt]="r.school || ''" height="28" loading="lazy" />
+    <blockquote class="quote" *ngIf="r.quote">“{{ r.quote }}”</blockquote>
     <p class="background" *ngIf="r.service || r.exam">{{ r.service }}<ng-container *ngIf="r.service && r.exam"> · </ng-container>{{ r.exam }}</p>
   </div>
 </div>

@@ -7,3 +7,4 @@ legend { font-size: 22px; font-weight: 700; color: #13213c; margin-bottom: 4px; 
 .consent { margin-top: 18px !important; }
 .linkish { background: none; border: 0; color: #a41212; text-decoration: underline; padding: 0; font: inherit; cursor: pointer; }
 .g-choices.invalid { outline: 2px solid #a40f0f; outline-offset: 4px; border-radius: 4px; }
+.form-actions { margin-top: 22px; padding-top: 16px; border-top: 1px solid #dfe3ea; }
