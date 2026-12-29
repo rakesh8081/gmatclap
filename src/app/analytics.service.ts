@@ -3,6 +3,7 @@ import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { GA_MEASUREMENT_ID } from './seo.config';
+import { STAGING } from './release.config';
 
 declare global { interface Window { dataLayer: any[]; gtag: (...args: any[]) => void; } }
 
@@ -24,7 +25,7 @@ export class AnalyticsService {
   }
 
   init(): void {
-    if (!isPlatformBrowser(this.platformId) || !GA_MEASUREMENT_ID) return;
+    if (!isPlatformBrowser(this.platformId) || !GA_MEASUREMENT_ID || STAGING) return; // staging never reports to the live GA4 property
     this.enabled = true;
 
     window.dataLayer = window.dataLayer || [];
