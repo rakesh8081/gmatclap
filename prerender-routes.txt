@@ -30,15 +30,6 @@
 /blog/topic/technology
 /blog/topic/marketing
 /blog/topic/others
-/admission/mba
-/admission/masters
-/admission/isb
-/admission/iim
-/admission/deferred-mba
-/admission/essay-review
-/admission/interview-prep
-/admission/mock-application
-/admission/deadlines
 /universities/alliance-manchester
 /universities/berkeley-haas
 /universities/cambridge-judge

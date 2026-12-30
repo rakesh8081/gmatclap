@@ -158,6 +158,9 @@ def main():
 
     # /not-found is the page the server shows for a 404 (see deploy/.htaccess).
     routes = ["/not-found"] + [f"/blog/{p['slug']}" for p in posts] + [f"/blog/topic/{t}" for t in topics]
+    # Programme profiles (/universities/{id}) have a parameter, so Angular cannot find them by itself.
+    schools = (ROOT / "src/app/schools.data.ts").read_text(encoding="utf-8")
+    routes += [f"/universities/{i}" for i in re.findall(r'"id": "([a-z0-9-]+)"', schools)]
     ROUTES.write_text("\n".join(routes) + "\n", encoding="utf-8")
 
     print(f"{len(posts)} posts, {len(topics)} topics -> {OUT_TS.relative_to(ROOT)}, {ROUTES.name}")
