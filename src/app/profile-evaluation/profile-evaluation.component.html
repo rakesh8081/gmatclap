@@ -2,8 +2,8 @@
 <main>
   <section class="g-hero">
     <div class="g-wrap">
-      <h1>Free MBA and master’s profile evaluation</h1>
-      <p class="g-lead">Tell us about your experience and plans. Raaj Tomar will suggest a preliminary school list, a GMAT target if relevant and what to work on next. There is no charge for this evaluation.</p>
+      <h1>Find out where your profile stands</h1>
+      <p class="g-lead">Tell us about your education, work experience, test plans and ambitions. We will help you identify plausible programme directions, areas to strengthen and sensible next steps. A preliminary evaluation is complimentary; it is not an admissions prediction.</p>
     </div>
   </section>
 
@@ -11,10 +11,10 @@
     <div class="g-wrap pe">
       <div *ngIf="done; else formTpl" class="g-alert ok" role="status" aria-live="polite">
         <h2>We’ve received your request</h2>
-        <p>Thank you. We’ll reply through your chosen channel ({{ form.preferred_contact === 'whatsapp' ? 'WhatsApp' : form.preferred_contact }}).</p>
+        <p>Thank you. Your profile has been received. Our team will review the information you shared and contact you using your selected channel ({{ form.preferred_contact === 'whatsapp' ? 'WhatsApp' : form.preferred_contact }}).</p>
         <p *ngIf="programmeLabel">Programme: <b>{{ programmeLabel }}</b><ng-container *ngIf="schoolName">, starting from <b>{{ schoolName }}</b></ng-container>.</p>
-        <p>Next step: Raaj reviews your answers and replies with a preliminary shortlist and what to work on next.</p>
-        <div class="g-actions"><a class="g-btn ghost" routerLink="/universities">Browse schools and deadlines</a> <button type="button" class="g-btn ghost" (click)="startAgain()">Send another request</button></div>
+        <p>In the meantime, explore our school directory and official application calendars.</p>
+        <div class="g-actions"><a class="g-btn ghost" routerLink="/universities">School directory</a> <a class="g-btn ghost" routerLink="/admission/deadlines">Application deadlines</a> <button type="button" class="g-btn ghost" (click)="startAgain()">Send another request</button></div>
       </div>
 
       <ng-template #formTpl>
@@ -94,7 +94,7 @@
                 <div class="g-err" *ngIf="errors['intake']">{{ errors['intake'] }}</div></div>
             </div>
             <div *ngIf="form.school"><label for="pe-school">School you started from</label>
-              <select id="pe-school" name="school" [(ngModel)]="form.school"><option value="">None</option><option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option></select></div>
+              <select id="pe-school" name="school" [(ngModel)]="form.school"><option value="">None</option><option *ngFor="let s of schools" [value]="s.id">{{ s.name }} ({{ s.programmeLabel }})</option></select></div>
 
             <details class="more">
               <summary>Add destinations and goals <span class="opt">(optional)</span></summary>

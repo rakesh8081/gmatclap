@@ -1,74 +1,45 @@
 <app-header></app-header>
 <main class="adm">
   <section class="g-hero">
-    <div class="g-wrap g-two">
-      <div>
-        <h1>MBA admissions consulting with Raaj Tomar</h1>
-        <p class="g-lead">Which schools fit your goals? What will a reader learn about you beyond your job title? Get help choosing programmes, explaining your career plans and deciding which experiences belong in your application.</p>
-        <div class="g-actions">
-          <a class="g-btn" routerLink="/free-profile-evaluation">Get my free profile evaluation</a>
-          <a class="g-btn ghost" routerLink="/admission" fragment="sample">See a sample review</a>
-        </div>
-        <p style="margin-top: 14px"><a class="g-link" routerLink="/admission" fragment="fees">Full application support from {{ oneSchool }} for one school</a></p>
-      </div>
-      <aside class="excerpt" aria-label="Excerpt from the sample review">
-        <span class="g-badge">Fictional example</span>
-        <p class="q">“Your draft tells me how large the rollout was. I learnt more from the two lines about a customer asking for a feature your engineers wanted to postpone. What made you take a side?”</p>
-        <a class="g-link" routerLink="/admission" fragment="sample">Read the full sample</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="g-section soft g-dl-wrap">
     <div class="g-wrap">
-      <app-deadline-panel [count]="3" heading="Next MBA deadlines"></app-deadline-panel>
+      <h1>Build an application that tells your real story</h1>
+      <p class="g-lead">Your test score is only one part of your profile. We help you identify the right programmes, develop clear career goals and communicate your experiences with honesty and precision.</p>
+      <div class="g-actions">
+        <a class="g-btn" routerLink="/free-profile-evaluation">Evaluate my profile</a>
+        <a class="g-btn ghost" routerLink="/admission" fragment="services">View services</a>
+      </div>
     </div>
   </section>
 
   <section class="g-section">
     <div class="g-wrap">
-      <h2>Choose a starting point</h2>
-      <div class="g-grid starts">
-        <a class="g-card start" routerLink="/free-profile-evaluation" [queryParams]="{ service: 'shortlist' }">
-          <b>Which schools should I target?</b><span>Open the free evaluation with school selection ticked.</span></a>
-        <a class="g-card start" routerLink="/admission" fragment="sample">
-          <b>Can I explain my career change?</b><span>See how we review a career change.</span></a>
-        <a class="g-card start" routerLink="/admission" fragment="isb">
-          <b>What will you review for ISB?</b><span>ISB PGP support, {{ isbFee }}.</span></a>
-        <a class="g-card start" routerLink="/enquiry" [queryParams]="{ service: 'essay' }">
-          <b>Can you review my drafts or help with an interview?</b><span>Ask about essay review or interview preparation.</span></a>
+      <div class="g-grid three">
+        <a class="g-card start" routerLink="/admission/mba"><b>Explore MBA</b><span>For career progression and pivots.</span><span class="g-link">Explore →</span></a>
+        <a class="g-card start" routerLink="/admission/masters"><b>Explore Master’s</b><span>For specialised career foundations.</span><span class="g-link">Explore →</span></a>
+        <a class="g-card start" routerLink="/admission/deadlines"><b>School deadlines</b><span>Official dates and application links.</span><span class="g-link">Explore →</span></a>
       </div>
     </div>
   </section>
 
   <section class="g-section soft">
-    <div class="g-wrap founder">
-      <img src="assets/images/rajtomarsir.jpg" alt="Raaj Tomar" width="140" height="140" loading="lazy" />
-      <div>
-        <h2>Your consultant</h2>
-        <p class="g-lead">Raaj Tomar, founder of GMATclap, holds an MBA from IIM Ahmedabad and an engineering degree from JEC Jabalpur. His work spans education, consulting and healthcare.</p>
-        <blockquote class="g-quote" [class.g-pending]="true" *ngIf="showPending">“When someone tells me they led a project, I ask what decision they made, who disagreed and what changed as a result. That conversation often gives us a better starting point for an essay than the size of the project.”</blockquote>
-        <a class="g-link" routerLink="/about">More about Raaj</a>
-      </div>
+    <div class="g-wrap">
+      <h2>How we work</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Assess</b><p>Review your academic background, experience, goals and test plans.</p></div></li>
+        <li><span class="n">2</span><div><b>Shortlist</b><p>Research programmes, fit, cost, outcomes and application timing.</p></div></li>
+        <li><span class="n">3</span><div><b>Develop</b><p>Build an evidence-backed narrative, review essays and résumé, and guide recommender selection.</p></div></li>
+        <li><span class="n">4</span><div><b>Prepare</b><p>Review your application, practise interviews and plan next steps.</p></div></li>
+      </ol>
     </div>
   </section>
 
-  <section class="g-section" id="sample">
+  <section class="g-section" id="services">
     <div class="g-wrap">
-      <span class="g-badge">Fictional example</span>
-      <h2>Sample review: can five years in software implementation lead to product management?</h2>
-      <p class="g-lead">Your draft tells me how large the rollout was. I learnt more from the two lines about a customer asking for a feature your engineers wanted to postpone. What made you take a side?</p>
-      <table class="g-table g-cards">
-        <thead><tr><th scope="col">What the applicant wrote</th><th scope="col">What Raaj would ask</th></tr></thead>
-        <tbody>
-          <tr><td data-l="What the applicant wrote">“I led a team of 12.”</td><td data-l="What Raaj would ask">Who reported to you? If nobody did, how did you bring the engineers and the client to an agreement?</td></tr>
-          <tr><td data-l="What the applicant wrote">“We cut onboarding time by 30%.”</td><td data-l="What Raaj would ask">What was the starting point? Which change did you propose, and how did the team measure its effect?</td></tr>
-          <tr><td data-l="What the applicant wrote">“I want to move into product management.”</td><td data-l="What Raaj would ask">Tell me about a time you chose between two customer needs. Which request did you turn down, and why?</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top: 16px">Start by describing the decision in 150 words. Then talk to a product manager and an implementation lead about the decisions each made last week. Which job would you rather do?</p>
-      <p class="g-muted">This example is fictional. Detailed written reviews of your own drafts are a separate, paid service.</p>
-      <a class="g-btn" routerLink="/free-profile-evaluation">Get my free profile evaluation</a>
+      <h2>Services</h2>
+      <div class="g-grid">
+        <a class="g-card start" *ngFor="let s of services" [routerLink]="s.path" [queryParams]="s.query" [fragment]="s.fragment"><b>{{ s.title }}</b><span>{{ s.text }}</span></a>
+      </div>
+      <p style="margin-top: 16px"><a class="g-link" routerLink="/admission/mock-application">See how a strong application takes shape (fictional example)</a></p>
     </div>
   </section>
 
@@ -80,34 +51,9 @@
     </div>
   </section>
 
-  <section class="g-section">
-    <div class="g-wrap">
-      <h2>How we work together</h2>
-      <ol class="stages">
-        <li><b>Goals and schools.</b> We compare your intended role, budget and timing with what each programme offers.</li>
-        <li><b>Experience.</b> We identify decisions, setbacks and achievements you can explain in your own words.</li>
-        <li><b>Application.</b> You write the essays. We review your drafts and résumé, and help you select people who can speak about your work.</li>
-        <li><b>Final review.</b> We check consistency across the form, essays and résumé. You make the final decisions and submit the application.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="g-section soft" id="isb">
-    <div class="g-wrap">
-      <h2>Applying to ISB PGP</h2>
-      <p class="g-lead">Applying to ISB? We’ll work through the decisions behind your achievements, review how you describe them in the application form and give feedback on your essays. We’ll also help you choose a recommender who knows your work.</p>
-      <p class="price"><b>{{ isbFee }}</b> for one ISB PGP application</p>
-      <div class="g-actions">
-        <a class="g-btn" routerLink="/enquiry" [queryParams]="{ service: 'admissions', programme: 'isb-pgp' }">Discuss my ISB application</a>
-        <a class="g-link" routerLink="/free-profile-evaluation">Still exploring programmes? Get a free evaluation</a>
-      </div>
-      <p class="g-muted" style="margin-top: 12px">Applying to the ISB Young Leaders Programme (PGP YL) instead? <a routerLink="/enquiry" [queryParams]="{ service: 'admissions', programme: 'isb-pgp-yl' }">Ask about PGP YL</a>.</p>
-    </div>
-  </section>
-
   <section class="g-section" id="fees">
     <div class="g-wrap">
-      <h2>Application support fees</h2>
+      <h2>MBA application packages</h2>
       <table class="g-table g-cards fees">
         <thead><tr><th scope="col">Package</th><th scope="col">Current fee</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
         <tbody>
@@ -118,24 +64,28 @@
           </tr>
         </tbody>
       </table>
-      <p class="g-muted">Ask us about taxes and what each package includes before you sign up. The free profile evaluation is separate and has no charge.</p>
-      <p class="g-pending" *ngIf="showPending">To confirm with Raaj before release: applicable taxes, duration, number of revisions, included calls and interview coverage for each package.</p>
+      <p class="g-muted">Ask us about taxes and what each package includes before you sign up. Master’s and other services are quoted individually. The free profile evaluation has no charge.</p>
+      <p class="g-pending" *ngIf="showPending">To confirm with Raaj before release: taxes, inclusions, revisions, interview scope, service period, cancellation and refund terms.</p>
     </div>
   </section>
 
   <section class="g-section soft" id="faq">
     <div class="g-wrap g-faq">
       <h2>Questions</h2>
-      <details><summary>What is free?</summary><p>The initial evaluation suggests a target score where relevant, a preliminary shortlist and next steps. Detailed draft reviews are paid separately.</p></details>
-      <details><summary>Who writes my application?</summary><p>You write your essays and your referees write their recommendations. We help you select examples and review your work.</p></details>
-      <details><summary>Can you guarantee an offer?</summary><p>No. Each school makes its own admissions decisions.</p></details>
+      <details><summary>How do I decide between an MBA and a Master’s?</summary><p>It depends on your work experience, goals and budget. Compare them on <a routerLink="/admission/mba" fragment="mba-vs-masters">Explore MBA</a>, or ask for a free profile evaluation.</p></details>
+      <details><summary>Can you help with school shortlisting only?</summary><p>Yes. Start with the free profile evaluation and tick school selection.</p></details>
+      <details><summary>Do you write my essays?</summary><p>No. You write your essays and your recommenders write their letters. We help you choose examples and review your drafts.</p></details>
+      <details><summary>What is free?</summary><p>The initial evaluation suggests plausible programme directions and next steps. Detailed draft reviews are paid separately.</p></details>
+      <details><summary>How are deadlines verified?</summary><p>We check each date on the school’s official page before it appears. Every school name links to its official calendar.</p></details>
+      <details><summary>Can you guarantee an offer?</summary><p>No. We do not guarantee scores, admission, scholarships, jobs or visas.</p></details>
     </div>
   </section>
 
-  <section class="g-section ends">
+  <section class="g-section navy ends">
     <div class="g-wrap">
       <h2>Start with a free evaluation</h2>
-      <a class="g-btn" routerLink="/free-profile-evaluation">Get my free profile evaluation</a>
+      <p class="note">Consulting supports applicants; admission, funding, visa and job outcomes remain decisions of schools and relevant authorities.</p>
+      <a class="g-btn" routerLink="/free-profile-evaluation">Evaluate my profile</a>
     </div>
   </section>
 </main>

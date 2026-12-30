@@ -20,6 +20,8 @@ export interface EvalForm {
 
 export const PROGRAMMES = [
   { key: 'mba', label: 'MBA' },
+  { key: 'deferred-mba', label: 'Deferred MBA' },
+  { key: 'masters', label: 'Master’s (not sure which yet)' },
   { key: 'mim', label: 'Master in Management (MiM)' },
   { key: 'finance', label: 'Master’s in Finance' },
   { key: 'business-analytics', label: 'Master’s in Business Analytics' },
@@ -72,11 +74,13 @@ export class ProfileEvaluationComponent implements OnInit {
     this.form.school = this.validSchool(q.get('school') || '', this.form.programme);
   }
 
-  /** A school from a link is kept only if it offers the chosen programme (only MBA sources are listed for now). */
+  /** A school from a link is kept only if it offers the chosen programme (MBA programmes for MBA, master's programmes otherwise). */
   validSchool(id: string, programme: string): string {
     const s = SCHOOLS.find((x) => x.id === id);
     if (!s) return '';
-    return !programme || programme === 'mba' || programme === 'undecided' ? s.id : '';
+    if (!programme || programme === 'undecided') return s.id;
+    const mba = programme === 'mba' || programme === 'deferred-mba';
+    return (mba ? s.kind === 'mba' : s.kind === 'masters') ? s.id : '';
   }
 
   get schoolName(): string {

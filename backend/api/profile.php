@@ -50,7 +50,7 @@ if (($id = already_saved('profiles', $rid)) !== null) {
 
 const WORK_YEARS = ['Student', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'];
 const TEST_STATUS = ['Not started', 'Preparing', 'GMAT taken', 'GRE taken', 'Other test taken', 'Undecided'];
-const PROGRAMME = ['mba', 'mim', 'finance', 'business-analytics', 'undecided'];
+const PROGRAMME = ['mba', 'deferred-mba', 'masters', 'mim', 'finance', 'business-analytics', 'undecided'];
 const HELP = ['Choosing schools', 'Profile and career story', 'GMAT or GRE preparation', 'Essay and résumé review', 'Interview preparation'];
 
 $y = (int)date('Y');

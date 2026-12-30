@@ -1,8 +1,0 @@
-ul { padding-left: 20px; }
-li { margin-bottom: 6px; }
-.crit dt { font-weight: 700; color: #13213c; margin-top: 10px; }
-.crit dd { margin: 2px 0 0; }
-.schools { list-style: none; padding: 0; border-top: 1px solid #dfe3ea; max-width: 720px; }
-.schools li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #dfe3ea; flex-wrap: wrap; }
-.schools a { font-weight: 700; color: #13213c; }
-.schools .d { color: #a41212; font-weight: 700; margin-left: auto; }

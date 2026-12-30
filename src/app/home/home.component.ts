@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { POSTS } from '../blog/blog.data';
 import { CONTACT, COURSES } from '../site.data';
 import { publishedResults } from '../results/results.data';
+import { SHOW_PENDING } from '../release.config';
 
 @Component({
   selector: 'app-home',
@@ -10,6 +11,7 @@ import { publishedResults } from '../results/results.data';
 })
 export class HomeComponent {
   readonly contact = CONTACT;
+  readonly showPending = SHOW_PENDING;
   readonly live = COURSES[0];
   readonly results = publishedResults();
   // Proof strip: top scores, then admits, from published results only.

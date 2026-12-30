@@ -1,43 +1,26 @@
-import { AfterViewInit, Component, ElementRef, Inject, OnDestroy, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { FEES, ISB_FEE, rupees } from '../site.data';
+import { Component } from '@angular/core';
+import { FEES, rupees } from '../site.data';
 import { SHOW_PENDING } from '../release.config';
-import { AnalyticsService } from '../analytics.service';
 import { publishedResults } from '../results/results.data';
 
+// Admission Consulting hub (/admission): degree guides, directory, deadlines and the service pages.
 @Component({
   selector: 'app-admission',
   templateUrl: './admission.component.html',
   styleUrl: './admission.component.css',
 })
-export class AdmissionComponent implements AfterViewInit, OnDestroy {
+export class AdmissionComponent {
   readonly fees = FEES;
-  readonly oneSchool = rupees(FEES[0].fee);
-  readonly isbFee = rupees(ISB_FEE);
   readonly rupees = rupees;
   readonly showPending = SHOW_PENDING;
   readonly hasAdmits = publishedResults().some((r) => r.school);
-  private io?: IntersectionObserver;
-
-  constructor(private el: ElementRef<HTMLElement>, private analytics: AnalyticsService, @Inject(PLATFORM_ID) private pid: object) {}
-
-  // sample_view: once per visit, when the sample is actually on screen.
-  ngAfterViewInit(): void {
-    if (!isPlatformBrowser(this.pid) || !('IntersectionObserver' in window)) return;
-    const sample = this.el.nativeElement.querySelector('#sample');
-    if (!sample) return;
-    this.io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        try {
-          if (!sessionStorage.getItem('gc_sample_view')) { sessionStorage.setItem('gc_sample_view', '1'); this.analytics.event('sample_view', { section: 'admission_sample' }); }
-        } catch {}
-        this.io?.disconnect();
-      }
-    }, { threshold: 0.4 });
-    this.io.observe(sample);
-  }
-
-  ngOnDestroy(): void {
-    this.io?.disconnect();
-  }
+  readonly services: { title: string; text: string; path: string; query?: Record<string, string>; fragment?: string }[] = [
+    { title: 'End-to-end MBA applications', text: 'A coordinated plan from programme selection to final review and interview preparation.', path: '/enquiry', query: { service: 'admissions', programme: 'mba' } },
+    { title: 'Master’s applications', text: 'Identify programmes that match your academic background, desired field and career objectives; develop tailored applications.', path: '/admission/masters', fragment: 'support' },
+    { title: 'ISB PGP / PGP YL', text: 'Separate guidance for each programme’s eligibility, prompts, stories and interview format.', path: '/admission/isb' },
+    { title: 'IIM one-year MBA', text: 'Assess programme requirements, professional fit and career goals; plan essays and interview preparation.', path: '/admission/iim' },
+    { title: 'Deferred MBA', text: 'Understand eligibility and apply before full-time work experience; plan authentic stories and future goals.', path: '/admission/deferred-mba' },
+    { title: 'Essay and résumé review', text: 'Structured feedback on positioning, clarity, evidence and consistency. You remain the author.', path: '/admission/essay-review' },
+    { title: 'Interview preparation', text: 'Practise your story, career goals, school fit and behavioural responses in a realistic mock setting.', path: '/admission/interview-prep' },
+  ];
 }

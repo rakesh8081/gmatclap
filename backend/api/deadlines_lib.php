@@ -40,7 +40,7 @@ function dlog(?string $school, ?int $round, string $action, $detail = null): voi
         ->execute([date('Y-m-d H:i:s'), $school, $round, $action, is_string($detail) || $detail === null ? $detail : json_encode($detail, JSON_UNESCAPED_UNICODE)]);
 }
 
-// Imports the 39 sources (publication off) and the brief's example dates (as drafts). Safe to run twice.
+// Imports the official sources (54 in the 30 Dec 2026 registry) (publication off) and the brief's example dates (as drafts). Safe to run twice.
 function import_seed(): array
 {
     $seed = require __DIR__ . '/deadline_seed.php';
@@ -50,6 +50,12 @@ function import_seed(): array
         $st = $pdo->prepare('INSERT OR IGNORE INTO deadline_sources (school_id, school_name, programme, official_url, source_check, updated_at) VALUES (?, ?, ?, ?, ?, ?)');
         $st->execute([$x['school_id'], $x['school_name'], $x['programme'], $x['official_url'], $x['source_check'], date('Y-m-d H:i:s')]);
         $s += $st->rowCount();
+        // A corrected official link replaces the old seed link, but never a link staff have edited since.
+        if (!empty($x['replaces_url'])) {
+            $up = $pdo->prepare('UPDATE deadline_sources SET official_url = ?, updated_at = ? WHERE school_id = ? AND official_url = ?');
+            $up->execute([$x['official_url'], date('Y-m-d H:i:s'), $x['school_id'], $x['replaces_url']]);
+            $s += $up->rowCount();
+        }
     }
     foreach ($seed['examples'] as $x) {
         $chk = $pdo->prepare('SELECT 1 FROM deadline_rounds WHERE school_id = ? AND round = ? AND date = ?');

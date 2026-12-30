@@ -2,63 +2,70 @@
 <main>
   <section class="g-hero">
     <div class="g-wrap">
-      <h1>Business schools and MBA deadlines</h1>
-      <p class="g-lead">The next application deadline for each school, taken from the school’s official page. Dates appear only after we have checked them.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a routerLink="/admission">Admission Consulting</a> <span aria-hidden="true">›</span> <span>{{ tracker ? 'Deadlines' : 'School directory' }}</span></nav>
+      <ng-container *ngIf="tracker; else dirHead">
+        <h1>MBA and Master’s application deadlines</h1>
+        <p class="g-lead">Plan the application round that works for you. Use filters to find upcoming deadlines; click the school name to confirm dates directly on its official calendar. Dates are subject to changes by schools.</p>
+      </ng-container>
+      <ng-template #dirHead>
+        <h1>Business school directory</h1>
+        <p class="g-lead">Browse MBA and Master’s programmes by group, region or name. Each school name opens its official application page.</p>
+        <p class="g-muted">M7 is an established grouping. S15, E10 and A5 are GMATclap groupings for browsing, not rankings or guarantees of admission. GMATclap is not affiliated with these schools.</p>
+      </ng-template>
     </div>
   </section>
 
   <section class="g-section">
     <div class="g-wrap">
       <form class="filters g-form" role="search" (submit)="$event.preventDefault()">
-        <div><label for="u-q">Search</label><input id="u-q" type="text" name="q" placeholder="School or country" [(ngModel)]="q" (ngModelChange)="sync()" /></div>
-        <div><label for="u-prog">Programme</label>
-          <select id="u-prog" name="programme" [(ngModel)]="programme" (ngModelChange)="sync()"><option *ngFor="let o of programmeOptions" [value]="o.key">{{ o.label }}</option></select></div>
+        <div><label for="u-type">Programme</label>
+          <select id="u-type" name="type" [(ngModel)]="type" (ngModelChange)="sync()"><option *ngFor="let t of types" [value]="t.key">{{ t.label }}</option></select></div>
+        <div *ngIf="!tracker"><label for="u-grp">Group</label>
+          <select id="u-grp" name="group" [(ngModel)]="group" (ngModelChange)="sync()"><option value="">All groups</option><option *ngFor="let g of groups" [value]="g.key">{{ g.label }}</option></select></div>
+        <div *ngIf="tracker && intakes.length"><label for="u-int">Intake</label>
+          <select id="u-int" name="intake" [(ngModel)]="intake"><option value="">All intakes</option><option *ngFor="let i of intakes" [value]="i">{{ i }}</option></select></div>
         <div><label for="u-reg">Region</label>
           <select id="u-reg" name="region" [(ngModel)]="region" (ngModelChange)="sync()"><option value="">All regions</option><option *ngFor="let r of regions" [value]="r">{{ r }}</option></select></div>
-        <div *ngIf="intakes.length > 1"><label for="u-int">Intake</label>
-          <select id="u-int" name="intake" [(ngModel)]="intake"><option value="">Next open intake</option><option *ngFor="let i of intakes" [value]="i">{{ i }}</option></select></div>
+        <div><label for="u-q">Search</label><input id="u-q" type="search" name="q" placeholder="School or country" [(ngModel)]="q" (ngModelChange)="sync()" /></div>
         <div class="clear" *ngIf="filtered"><button type="button" class="g-btn ghost" (click)="clear()">Clear filters</button></div>
       </form>
 
       <p class="g-alert err" *ngIf="state === 'failed'">We couldn’t load the dates just now. Each school’s official link still works below.</p>
+      <p class="g-muted count">{{ rows.length }} {{ rows.length === 1 ? 'programme' : 'programmes' }}</p>
 
-      <div class="empty g-card" *ngIf="mastersView">
-        <h2>Master’s programme deadlines are on their way</h2>
-        <p>Each master’s programme needs its own verified source, so we have not listed MBA dates here. To compare {{ programme === 'mim' ? 'MiM' : 'master’s' }} programmes with us, ask for a free evaluation.</p>
-        <div class="g-actions"><a class="g-btn" routerLink="/free-profile-evaluation" [queryParams]="{ programme: programme }">Help me choose</a> <button type="button" class="g-btn ghost" (click)="clear()">Show MBA schools</button></div>
-      </div>
-
-      <div class="empty g-card" *ngIf="!mastersView && !rows.length">
-        <p>No schools match these filters.</p><button type="button" class="g-btn ghost" (click)="clear()">Clear filters</button>
+      <div class="empty g-card" *ngIf="!rows.length">
+        <p>No programmes match these filters.</p><button type="button" class="g-btn ghost" (click)="clear()">Clear filters</button>
       </div>
 
       <ul class="dir" *ngIf="rows.length">
-        <li *ngFor="let x of rows; trackBy: track" class="srow" [class.open]="openId === x.school.id" [id]="'school-' + x.school.id">
+        <li *ngFor="let x of rows; trackBy: track" class="srow" [id]="'school-' + x.school.id">
           <div class="top">
-            <a class="name" [href]="x.school.deadlineSource" target="_blank" rel="noopener">{{ x.school.name }}<span class="sr"> (official page, opens in a new tab)</span></a>
-            <span class="date" *ngIf="x.next; else noDate">{{ x.next.local }}</span>
-            <ng-template #noDate><span class="date none">{{ state === 'loading' ? 'Loading…' : 'Check official site' }}</span></ng-template>
+            <a class="name" [href]="x.school.deadlineSource" target="_blank" rel="noopener" (click)="official(x.school.id)">{{ x.school.name }}<span class="ext" aria-hidden="true">↗</span><span class="sr"> (official calendar, opens in a new tab)</span></a>
+            <span class="date" *ngIf="x.next; else noDate">{{ x.next.round }} · {{ x.next.local }}</span>
+            <ng-template #noDate><span class="date none">{{ state === 'loading' ? 'Loading…' : 'Confirm on official website' }}</span></ng-template>
           </div>
           <div class="meta">
+            <span>{{ x.school.programmeLabel }} · {{ x.school.country }}</span>
+            <span *ngIf="!tracker && x.school.groups.length" class="tags"><span class="tag" *ngFor="let g of x.school.groups">{{ label(g) }}</span></span>
             <ng-container *ngIf="x.next">
-              <span>{{ x.school.programmeLabel }} · {{ x.next.round }}<ng-container *ngIf="x.next.intake"> · {{ x.next.intake }}</ng-container><ng-container *ngIf="x.next.applicant_group"> · {{ x.next.applicant_group }}</ng-container></span>
+              <span *ngIf="x.next.intake">Intake {{ x.next.intake }}<ng-container *ngIf="x.next.applicant_group"> · {{ x.next.applicant_group }}</ng-container></span>
               <span *ngIf="x.next.ist">In India: {{ x.next.ist }}</span>
-              <span *ngIf="x.next.checkCutoff" class="warn">Check cutoff: the school did not publish a time</span>
-              <span>Official deadline<ng-container *ngIf="x.next.checked"> · {{ x.next.checked }}</ng-container></span>
+              <span *ngIf="x.next.checkCutoff" class="warn">The school did not publish a cut-off time</span>
+              <span *ngIf="x.next.checked">Verified · {{ x.next.checked }}</span>
             </ng-container>
-            <span *ngIf="!x.next">{{ x.school.programmeLabel }} · {{ x.school.country }}</span>
           </div>
-          <div class="acts">
-            <button type="button" class="linkish" *ngIf="x.rounds.length > 1" (click)="toggleRounds(x.school.id)" [attr.aria-expanded]="openId === x.school.id">All rounds ({{ x.rounds.length }})</button>
-            <a *ngIf="x.school.events" [href]="x.school.events" target="_blank" rel="noopener">Upcoming events</a>
-            <a routerLink="/enquiry" [queryParams]="{ service: 'admissions', school: x.school.id, programme: x.school.programme }">Discuss this school</a>
-          </div>
-          <ul class="rounds" *ngIf="openId === x.school.id && x.rounds.length > 1">
-            <li *ngFor="let r of x.rounds">{{ r.round }}<ng-container *ngIf="r.intake"> ({{ r.intake }})</ng-container>: <b>{{ r.local }}</b><ng-container *ngIf="r.ist"> · {{ r.ist }}</ng-container></li>
+          <ul class="rounds" *ngIf="tracker && x.rounds.length > 1">
+            <li *ngFor="let r of x.rounds.slice(1)">{{ r.round }}<ng-container *ngIf="r.intake"> ({{ r.intake }})</ng-container>: <b>{{ r.local }}</b><ng-container *ngIf="r.ist"> · {{ r.ist }}</ng-container></li>
           </ul>
+          <div class="acts">
+            <a [routerLink]="['/universities', x.school.id]">View profile</a>
+            <a *ngIf="x.school.events" [href]="x.school.events" target="_blank" rel="noopener">Events calendar<span class="sr"> (opens in a new tab)</span></a>
+            <a *ngIf="!tracker" routerLink="/enquiry" [queryParams]="{ service: 'admissions', school: x.school.id, programme: x.school.programme }">Discuss this school</a>
+          </div>
         </li>
       </ul>
-      <p class="g-muted">Dates can change. Check the school’s official application page before submitting. School names link to the official source.</p>
+      <p class="g-muted">{{ tracker ? 'Dates appear only after we check them on the official page. If no date is shown, it is not yet published or not yet verified, so use the school’s official link.' : 'School names link to the official application page.' }}</p>
+      <p class="g-actions"><a class="g-btn" routerLink="/free-profile-evaluation">Get a free profile evaluation</a> <a class="g-btn ghost" [routerLink]="tracker ? '/universities' : '/admission/deadlines'">{{ tracker ? 'School directory' : 'Application deadlines' }}</a></p>
     </div>
   </section>
 </main>

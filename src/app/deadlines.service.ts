@@ -44,7 +44,7 @@ export class DeadlinesService {
 
   /** Closest verified deadlines across schools (for the admissions page and homepage). */
   nextFew(list: SchoolDeadline[], n: number, programme: 'mba' | 'any' = 'any'): SchoolDeadline[] {
-    return list.filter((x) => x.next && (programme === 'any' || x.school.programme === 'mba' || x.school.programme === 'isb-pgp'))
+    return list.filter((x) => x.next && (programme === 'any' || x.school.kind === 'mba'))
       .sort((a, b) => a.next!.sortKey - b.next!.sortKey || a.school.name.localeCompare(b.school.name))
       .slice(0, n);
   }

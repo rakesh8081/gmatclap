@@ -20,37 +20,46 @@ import { AdminComponent } from './admin/admin.component';
 import { ResultsComponent } from './results/results.component';
 import { ProfileEvaluationComponent } from './profile-evaluation/profile-evaluation.component';
 import { BlogPostComponent } from './blog/blog-post.component';
-import { ProgrammeComponent } from './programmes/programme.component';
-import { PROGRAMMES } from './programmes/programmes.data';
+import { PageComponent } from './pages/page.component';
+import { PAGES } from './pages/pages.data';
+import { SchoolComponent } from './school/school.component';
 // import { EnquiryComponent } from './enquiry/enquiry.component';
 
 
 
 
 const routes: Routes = [
-  {path: '', component:HomeComponent, data: {title: 'GMAT Coaching and MBA Admissions Consulting | GMATclap', description: 'Compare MBA and master’s programmes, plan your GMAT preparation and get feedback on your application from Raaj Tomar (IIM Ahmedabad).'}},
-  {path: 'about', component:AboutComponent, data: {title: 'About GMATclap | Raaj Tomar, IIM Ahmedabad', description: 'GMATclap was founded by Raaj Tomar, IIM Ahmedabad alumnus with over 15 years of GMAT preparation and admission consulting experience at IMS, CL and Leverage Edu.'}},
-  {path: 'admission', component:AdmissionComponent, data: {title: 'MBA Admissions Consulting with Raaj Tomar | GMATclap', description: 'Choose programmes, explain your career plans and see a sample review. ISB PGP support and application packages from ₹40,000. Free profile evaluation.'}},
+  {path: '', component:HomeComponent, data: {title: 'GMAT Preparation and MBA Admission Consulting | GMATclap', description: 'Expert GMAT preparation and personalised guidance for MBA and Master’s admissions. Book a free demo or get a free profile evaluation.'}},
+  {path: 'about', component:AboutComponent, data: {title: 'About GMATclap | Raaj Tomar, IIM Ahmedabad', description: 'GMATclap helps ambitious learners prepare for the GMAT and navigate business-school admissions. Founder and lead trainer Raaj Tomar: MBA, IIM Ahmedabad; B.Tech, JEC Jabalpur.'}},
+  {path: 'admission', component:AdmissionComponent, data: {title: 'MBA and Master’s Admission Consulting | GMATclap', description: 'Build an application that tells your real story: programme shortlisting, essays, résumé and interview preparation for MBA, ISB, IIM and Master’s applicants.'}},
   {path: 'blog',component:BlogComponent},
   {path: 'blog/topic/:topic', component:BlogComponent},
   {path: 'blog/:slug', component:BlogPostComponent},
   
   {path: 'home', component:HomeComponent, data: {title: 'GMAT Coaching & MBA Admission Consulting | GMATclap', canonicalPath: '/', noindex: true}},
-  {path: 'gmatofferings', component:GmatofferingsComponent, data: {title: 'Online GMAT Classes and Personal Tutoring | GMATclap', description: 'Compare GMAT live classes, one-to-one tutoring and TestPlus: live hours, tests and support. Request a demo for the course that fits your test date.'}},
+  {path: 'gmatofferings', component:GmatofferingsComponent, data: {title: 'GMAT Courses: Live Classes, Tutoring and Practice | GMATclap', description: 'Compare GMAT live classes, one-to-one tutoring and TestPlus: live hours, tests and support. Request a demo for the course that fits your test date.'}},
   {path: 'gmatstructure', component:GmatstructureComponent, data: {title: 'GMAT Focus Edition Structure & Sections | GMATclap', description: 'GMAT Focus Edition at a glance: 21 Quant, 23 Verbal and 20 Data Insights questions, 45 minutes each, 2 hours 15 minutes in all, scores from 205 to 805.'}},
-  {path: 'pedagogy', component:PedagogyComponent, data: {title: 'How We Teach GMAT: the D-C-A-T Method | GMATclap', description: 'GMATclap\'s teaching method: Demo and Diagnosis, Concept, Application and Test, with topic tests, mock tests and revision classes.'}},
-  {path: 'enquiry', component:EnquiryComponent, data: {title: 'Enquire About GMAT Classes or Admissions Help | GMATclap', description: 'Ask GMATclap about GMAT classes, MBA application packages, ISB, essay review or interview preparation.'}},
+  {path: 'pedagogy', component:PedagogyComponent, data: {title: 'How We Teach GMAT | GMATclap', description: 'Diagnose your starting point, learn the underlying concepts, practise strategically and review performance with timed tests and an error log.'}},
+  {path: 'enquiry', component:EnquiryComponent, data: {title: 'Contact GMATclap: Book a Demo or Discuss Your Application | GMATclap', description: 'Ask GMATclap about GMAT classes, MBA application packages, ISB, essay review or interview preparation.'}},
   {path: 'gmatquestions', component:GmatquestionsComponent, data: {title: 'Official GMAT Questions by Topic | GMATclap', description: 'Links to official GMAT questions from the Official Guides and reviews, sorted by section, type and difficulty, for GMAT practice.'}},
   {path: 'contactus', component:ContactusComponent, data: {title: 'Contact GMATclap', description: 'Contact GMATclap about GMAT coaching and MBA admission consulting.'}},
   {path: 'privacy-policy', component:PrivacypolicyComponent, data: {title: 'Privacy Policy | GMATclap', description: 'How GMATclap collects and uses information from website visitors and enquiries.'}},
   
   {path: 'master-gmat-with-raaj', component:GmatmasteryComponent, data: {title: 'Master GMAT with Raaj | GMATclap', description: 'GMAT preparation with Raaj Tomar, IIM Ahmedabad alumnus with 15+ years of GMAT teaching experience.'}},
   {path: 'studentRegistration', component:StudentRegisterComponent, data: {title: 'Student Registration | GMATclap', noindex: true}},
-  {path: 'universities', component:UniversitiesComponent, data: {title: 'MBA Deadlines and Business Schools | GMATclap', description: 'The next official MBA application deadline for top business schools in the US, Europe, Asia and India, with links to each school’s official page.'}},
+  {path: 'universities', component:UniversitiesComponent, data: {title: 'Business School Directory: MBA and Master’s Programmes | GMATclap', description: 'Browse M7, S15, E10, A5, India and other MBA and Master’s programmes, each linked to its official application page.'}},
   {path: 'adminlogin', component:AdminComponent, data: {title: 'Admin | GMATclap', noindex: true}},
   {path: 'results', component:ResultsComponent, data: {title: 'GMAT Scores and MBA Admissions Stories | GMATclap', description: 'GMAT scores and business school admits of GMATclap students, shown with their permission.'}},
-  {path: 'free-profile-evaluation', component:ProfileEvaluationComponent, data: {title: 'Free MBA Profile Evaluation | GMATclap', description: 'Tell us about your experience and plans. Raaj Tomar suggests a preliminary school list, a GMAT target if relevant and what to work on next. No charge.'}},
-  ...PROGRAMMES.map((p) => ({ path: p.path, component: ProgrammeComponent, data: { programme: p.key, title: p.title, description: p.description } })),
+  {path: 'free-profile-evaluation', component:ProfileEvaluationComponent, data: {title: 'Free MBA and Master’s Profile Evaluation | GMATclap', description: 'Find out where your profile stands: plausible programme directions, areas to strengthen and sensible next steps, reviewed by a person. Complimentary, not an admissions prediction.'}},
+  ...PAGES.map((p) => ({ path: p.path, component: PageComponent, data: { page: p.key, title: p.title, description: p.description } })),
+  {path: 'admission/deadlines', component:UniversitiesComponent, data: {tracker: true, title: 'MBA and Master’s Application Deadlines | GMATclap', description: 'Upcoming MBA and Master’s application deadlines with a direct link to each school’s official calendar. Dates shown only after we check them.'}},
+  {path: 'universities/:id', component:SchoolComponent, data: {title: 'Programme profile | GMATclap', noindex: true}},
+  {path: 'privacy', redirectTo: 'privacy-policy', pathMatch: 'full'},
+  // Staging-only guide URLs from the first draft (never live) now live under /admission.
+  {path: 'mba', redirectTo: 'admission/mba', pathMatch: 'full'},
+  {path: 'mba/full-time', redirectTo: 'admission/mba', pathMatch: 'full'},
+  {path: 'masters', redirectTo: 'admission/masters', pathMatch: 'full'},
+  {path: 'masters/:any', redirectTo: 'admission/masters'},
   
   
   

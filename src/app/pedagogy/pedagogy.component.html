@@ -1,8 +1,24 @@
 
 <app-header></app-header>
 
-<h3 style="text-align: center; color: rgb(164, 18, 18)">Course Pedagogy</h3>
-<div class="card mb-3" style="max-width: 100%">
+<section class="g-hero">
+  <div class="g-wrap">
+    <h1>How we teach</h1>
+    <p class="g-lead">Diagnose your starting point, learn the underlying concepts, practise strategically and review performance.</p>
+  </div>
+</section>
+<section class="g-section">
+  <div class="g-wrap">
+    <ol class="ped">
+      <li><span class="n">01</span><b>Diagnose</b><p>Identify conceptual, application, accuracy and timing gaps.</p></li>
+      <li><span class="n">02</span><b>Concept</b><p>Build understanding before relying on shortcuts.</p></li>
+      <li><span class="n">03</span><b>Apply</b><p>Work through varied problems; compare options and strategies.</p></li>
+      <li><span class="n">04</span><b>Test and review</b><p>Timed practice, an error log and mock analysis; repeat weak areas.</p></li>
+    </ol>
+    <div class="g-actions"><a class="g-btn" routerLink="/enquiry" [queryParams]="{ service: 'demo' }">Book a free demo</a> <a class="g-btn ghost" routerLink="/gmatofferings">GMAT courses</a></div>
+  </div>
+</section>
+<div class="card mb-3 g-pending" style="max-width: 100%" *ngIf="showPending">
   <div class="row g-0">
     <div class="col-md-4">
       <img

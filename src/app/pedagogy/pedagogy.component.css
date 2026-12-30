@@ -1,0 +1,5 @@
+.ped { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.ped li { background: #fff; border: 1px solid var(--g-line); border-radius: 10px; padding: 16px; }
+.ped .n { display: block; color: var(--g-red); font-weight: 800; font-size: 22px; }
+.ped b { color: var(--g-navy); font-size: 18px; }
+.ped p { margin: 4px 0 0; }

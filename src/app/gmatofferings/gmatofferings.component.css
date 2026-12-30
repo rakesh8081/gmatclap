@@ -1,5 +1,7 @@
 .course { display: flex; flex-direction: column; }
 .course h2 { font-size: 22px !important; }
 .course dl { margin: 8px 0 18px; flex: 1; }
-.course dt { font-weight: 700; color: #13213c; font-size: 14px; margin-top: 8px; }
+.course dt { font-weight: 700; color: #142840; font-size: 14px; margin-top: 8px; }
 .course dd { margin: 2px 0 0; }
+.learn dt { font-weight: 700; color: var(--g-navy); margin-top: 10px; font-size: 17px; }
+.learn dd { margin: 2px 0 0; font-size: 17px; }

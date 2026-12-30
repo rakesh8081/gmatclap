@@ -109,7 +109,7 @@ summary{cursor:pointer;font-weight:600}table{width:100%;border-collapse:collapse
 if ($msg) echo '<div class="msg">' . h($msg) . '</div>';
 if ($err) echo '<div class="err">' . h($err) . '</div>';
 echo '<div class="card"><b>How this works.</b> Open the school\'s official page, check the date, paste the line you saw, then save as <i>published</i>. Switch on <i>Publish</i> for the school to show its dates on the site. Dates with no time show "Check cutoff" on the day. The daily check flags schools whose official page changed; it never changes dates by itself.';
-if (!$sources) echo '<form method="post" style="margin-top:10px"><input type="hidden" name="csrf" value="' . h($csrf) . '"><input type="hidden" name="action" value="import"><button>Import the 39 official sources</button></form>';
+echo '<form method="post" style="margin-top:10px"><input type="hidden" name="csrf" value="' . h($csrf) . '"><input type="hidden" name="action" value="import"><button>' . ($sources ? 'Add any new official sources' : 'Import the official sources') . '</button></form>';
 echo '</div>';
 
 $blank = ['id' => 0, 'programme' => '', 'intake' => '', 'applicant_group' => '', 'round' => '', 'date' => '', 'time' => '', 'tz' => '', 'source_url' => '', 'source_text' => '', 'note' => '', 'status' => 'draft'];

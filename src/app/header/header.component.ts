@@ -4,7 +4,7 @@ import { filter } from 'rxjs/operators';
 import { CONTACT } from '../site.data';
 import { STAGING } from '../release.config';
 
-interface MenuLink { label: string; path: string; fragment?: string; query?: Record<string, string>; }
+interface MenuLink { label: string; path: string; fragment?: string; query?: Record<string, string>; href?: string; }
 interface Menu { key: string; label: string; path?: string; links: MenuLink[]; }
 
 // Shared site menu. Each group is one button that opens its list (the list starts with the group's
@@ -19,44 +19,46 @@ export class HeaderComponent {
   readonly staging = STAGING;
   open = '';
   mobileOpen = false;
+  gmatContext = false;   // GMAT pages get "Book a free demo" as the header button
 
   readonly menus: Menu[] = [
+    { key: 'home', label: 'Home', path: '/', links: [] },
     { key: 'gmat', label: 'GMAT Preparation', links: [
-      { label: 'Classes', path: '/gmatofferings' },
-      { label: 'Exam format', path: '/gmatstructure' },
+      { label: 'GMAT courses', path: '/gmatofferings' },
+      { label: 'Exam guide', path: '/gmatstructure' },
       { label: 'How we teach', path: '/pedagogy' },
-      { label: 'Practice', path: '/gmatquestions' },
+      { label: 'Practice questions', path: '/gmatquestions' },
+      { label: 'Results', path: '/results' },
+      { label: 'Book a free demo', path: '/enquiry', query: { service: 'demo' } },
     ] },
-    { key: 'mba', label: 'MBA', links: [
-      { label: 'MBA overview', path: '/mba' },
-      { label: 'Full-time MBA', path: '/mba/full-time' },
-      { label: 'MBA or MiM?', path: '/mba', fragment: 'mba-vs-mim' },
-    ] },
-    { key: 'masters', label: 'Master’s', links: [
-      { label: 'Master’s overview', path: '/masters' },
-      { label: 'Master in Management (MiM)', path: '/masters/mim' },
-      { label: 'Master’s in Finance', path: '/masters/finance' },
-      { label: 'Master’s in Business Analytics', path: '/masters/business-analytics' },
-    ] },
-    { key: 'schools', label: 'Business Schools', path: '/universities', links: [] },
-    { key: 'admission', label: 'Admissions Consulting', links: [
-      { label: 'Overview', path: '/admission' },
-      { label: 'ISB', path: '/admission', fragment: 'isb' },
-      { label: 'MBA deadlines', path: '/universities' },
-      { label: 'Sample review', path: '/admission', fragment: 'sample' },
-      { label: 'Fees', path: '/admission', fragment: 'fees' },
-      { label: 'FAQs', path: '/admission', fragment: 'faq' },
-      { label: 'Applying to a master’s', path: '/masters' },
+    { key: 'admission', label: 'Admission Consulting', links: [
+      { label: 'Admissions overview', path: '/admission' },
+      { label: 'Explore MBA', path: '/admission/mba' },
+      { label: 'Explore Master’s', path: '/admission/masters' },
+      { label: 'School directory', path: '/universities' },
+      { label: 'Application deadlines', path: '/admission/deadlines' },
+      { label: 'Free profile evaluation', path: '/free-profile-evaluation' },
+      { label: 'ISB applications', path: '/admission/isb' },
+      { label: 'IIM one-year MBA', path: '/admission/iim' },
+      { label: 'Deferred MBA', path: '/admission/deferred-mba' },
+      { label: 'Essay and résumé review', path: '/admission/essay-review' },
+      { label: 'Interview preparation', path: '/admission/interview-prep' },
+      { label: 'Sample application', path: '/admission/mock-application' },
     ] },
     { key: 'resources', label: 'Resources', links: [
-      { label: 'Results', path: '/results' },
       { label: 'Articles', path: '/blog' },
-      { label: 'About', path: '/about' },
+      { label: 'Results', path: '/results' },
+      { label: 'Contact us', path: '/enquiry' },
+      { label: 'Online test portal', path: '', href: CONTACT.testPortal },
     ] },
+    { key: 'about', label: 'About', path: '/about', links: [] },
   ];
 
   constructor(private el: ElementRef<HTMLElement>, router: Router) {
-    router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => { this.open = ''; this.mobileOpen = false; });
+    router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe((e) => {
+      this.open = ''; this.mobileOpen = false;
+      this.gmatContext = /^\/(gmat|pedagogy|master-gmat)/.test((e as NavigationEnd).urlAfterRedirects);
+    });
   }
 
   toggle(key: string): void {

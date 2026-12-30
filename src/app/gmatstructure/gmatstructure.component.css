@@ -36,3 +36,4 @@ tbody tr:nth-child(even) {
     background-color: black;
     color: white;
 }
+.exam { max-width: 560px; margin: 8px 0 14px; }

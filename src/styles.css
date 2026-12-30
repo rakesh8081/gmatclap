@@ -1,7 +1,7 @@
 /* GMATclap Release 1 shared styles. White ground, navy text, red primary buttons.
    Classes start with g- so they never clash with Bootstrap 4, which older pages still use. */
-:root { --g-navy: #13213c; --g-ink: #1f2a3d; --g-muted: #55607a; --g-red: #a41212; --g-red-dark: #860e0e;
-  --g-line: #dfe3ea; --g-soft: #f5f7fa; --g-warn: #fff4cc; --g-ok: #e7f5ec; }
+:root { --g-navy: #142840; --g-ink: #1f2a3d; --g-muted: #55607a; --g-red: #d22427; --g-red-dark: #a81c1f;
+  --g-line: #dfe3ea; --g-soft: #f1f5f8; --g-warm: #f7f3eb; --g-warn: #fff4cc; --g-ok: #e7f5ec; }
 html { scroll-padding-top: 96px; }
 body { color: var(--g-ink); font-size: 16px; }
 .g-wrap { max-width: 1160px; margin: 0 auto; padding: 0 18px; }
@@ -72,6 +72,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .g-chips { display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .g-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--g-line); border-radius: 99px; color: var(--g-navy) !important; font-weight: 600; text-decoration: none !important; background: #fff; }
 .g-chip:hover { border-color: var(--g-red); }
-.g-section.tint { background: #fdf5f5; }
+.g-section.tint { background: var(--g-warm); }
 .g-section.navy { background: var(--g-navy); color: #fff; }
 .g-section.navy h2 { color: #fff; }

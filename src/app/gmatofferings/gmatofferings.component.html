@@ -2,8 +2,9 @@
 <main>
   <section class="g-hero">
     <div class="g-wrap">
-      <h1>Online GMAT classes and personal tutoring</h1>
-      <p class="g-lead">Three ways to prepare with GMATclap, taught by Raaj Tomar. Compare what each includes, then request a demo for the one that fits your test date.</p>
+      <h1>Prepare for the GMAT with a clear plan, not just more questions</h1>
+      <p class="g-lead">Learn Quantitative Reasoning, Verbal Reasoning and Data Insights through structured classes, targeted practice and feedback. Start with a free demo and understand our teaching approach before choosing a course.</p>
+      <div class="g-actions"><a class="g-btn" routerLink="/enquiry" [queryParams]="{ service: 'demo', course: 'live' }">Book a free demo</a></div>
     </div>
   </section>
   <section class="g-section">
@@ -16,14 +17,24 @@
       </div>
     </div>
     <div class="g-wrap">
-      <p class="g-muted">Class times are in IST. Ask us about the next batch dates and repeat-batch terms.</p>
+      <p class="g-muted">Class times are in IST. Ask us about the next batch dates and repeat-batch terms. Not sure where to begin? Book a free demo to discuss your present performance and a suitable preparation plan.</p>
       <p class="g-pending" *ngIf="showPending">To confirm with Raaj before release: live hours, mock counts (130+ vs 300+ topic tests by programme), validity, schedules and repeat-batch terms.</p>
+    </div>
+  </section>
+  <section class="g-section">
+    <div class="g-wrap">
+      <h2>What you will learn</h2>
+      <dl class="learn">
+        <dt>Quant</dt><dd>Arithmetic, algebra, number properties and problem solving.</dd>
+        <dt>Verbal</dt><dd>Critical Reasoning and Reading Comprehension.</dd>
+        <dt>Data Insights</dt><dd>Data Sufficiency, Multi-Source Reasoning, tables, graphics and two-part analysis.</dd>
+      </dl>
     </div>
   </section>
   <section class="g-section soft">
     <div class="g-wrap">
       <h2>How we teach</h2>
-      <p>Every class follows the D-C-A-T method: diagnosis, concept, application and test. <a class="g-link" routerLink="/pedagogy">See the method with an example</a>.</p>
+      <p>Diagnose, learn the concepts, apply them, then test and review. <a class="g-link" routerLink="/pedagogy">See the method with an example</a>.</p>
       <p>Already a student? Open the <a class="g-link" [href]="testPortal" target="_blank" rel="noopener">online test portal</a>.</p>
     </div>
   </section>

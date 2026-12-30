@@ -1,0 +1,66 @@
+<app-header></app-header>
+<main>
+  <section class="g-hero">
+    <div class="g-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a routerLink="/admission">Admission Consulting</a> <span aria-hidden="true">›</span> <span>{{ p.crumb }}</span></nav>
+      <h1>{{ p.h1 }}</h1>
+      <p class="g-lead">{{ p.lead }}</p>
+      <div class="g-actions">
+        <a *ngFor="let l of p.hero" class="g-btn" [class.ghost]="l.ghost" [routerLink]="l.path" [queryParams]="l.query" [fragment]="l.fragment">{{ l.label }}</a>
+      </div>
+    </div>
+  </section>
+
+  <section *ngFor="let b of p.blocks" class="g-section" [class.soft]="b.soft" [attr.id]="b.id || null">
+    <div class="g-wrap">
+      <h2 *ngIf="b.heading">{{ b.heading }}</h2>
+      <p *ngFor="let t of b.paras" class="g-lead">{{ t }}</p>
+
+      <div class="g-grid cards" *ngIf="b.cards">
+        <div class="g-card" *ngFor="let c of b.cards">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+          <a *ngIf="c.link" class="g-link" [routerLink]="c.link.path" [queryParams]="c.link.query">{{ c.link.label }}</a>
+        </div>
+      </div>
+
+      <ol class="steps" *ngIf="b.steps">
+        <li *ngFor="let s of b.steps; let i = index"><span class="n">{{ i + 1 }}</span><div><b>{{ s.title }}</b><p>{{ s.text }}</p></div></li>
+      </ol>
+
+      <dl class="points" *ngIf="b.points"><ng-container *ngFor="let x of b.points"><dt>{{ x.title }}</dt><dd>{{ x.text }}</dd></ng-container></dl>
+
+      <ng-container *ngIf="b.table">
+        <table class="g-table g-cards">
+          <thead><tr><th scope="col" *ngFor="let h of b.table.head">{{ h }}</th></tr></thead>
+          <tbody><tr *ngFor="let r of b.table.rows"><td *ngFor="let c of r; let i = index" [attr.data-l]="b.table.head[i] || null" [class.k]="i === 0">{{ c }}</td></tr></tbody>
+        </table>
+        <p class="g-muted" *ngIf="b.table.note">{{ b.table.note }}</p>
+      </ng-container>
+
+      <ul class="official" *ngIf="b.schools">
+        <li *ngFor="let s of schools(b)">
+          <a [href]="s.deadlineSource" target="_blank" rel="noopener">{{ s.name }}<span class="ext" aria-hidden="true">↗</span><span class="sr"> (official page, opens in a new tab)</span></a>
+          <span class="g-muted">{{ s.programmeLabel }} · {{ s.country }}</span>
+          <a class="prof" [routerLink]="['/universities', s.id]">Profile</a>
+        </li>
+      </ul>
+
+      <div class="g-faq" *ngIf="b.faqs"><details *ngFor="let f of b.faqs"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details></div>
+
+      <div class="g-actions" *ngIf="b.links">
+        <a *ngFor="let l of b.links" class="g-btn" [class.ghost]="l.ghost" [routerLink]="l.path" [queryParams]="l.query" [fragment]="l.fragment">{{ l.label }}</a>
+      </div>
+      <p class="g-pending" *ngIf="b.pending && showPending">{{ b.pending }}</p>
+    </div>
+  </section>
+
+  <section class="g-section navy ends">
+    <div class="g-wrap">
+      <p *ngIf="p.note" class="note">{{ p.note }}</p>
+      <p class="note">Consulting supports applicants; admission, funding, visa and job outcomes remain decisions of schools and relevant authorities.</p>
+      <div class="g-actions"><a class="g-btn" [routerLink]="p.hero[0].path" [queryParams]="p.hero[0].query">{{ p.hero[0].label }}</a></div>
+    </div>
+  </section>
+</main>
+<app-footer></app-footer>

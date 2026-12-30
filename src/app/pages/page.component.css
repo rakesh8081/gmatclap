@@ -1,0 +1,22 @@
+.crumbs { font-size: 14px; color: var(--g-muted); margin-bottom: 10px; }
+.crumbs a { color: var(--g-muted); }
+.cards .g-card { display: flex; flex-direction: column; gap: 6px; }
+.cards .g-card p { flex: 1; }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.steps li { display: flex; gap: 12px; background: #fff; border: 1px solid var(--g-line); border-radius: 10px; padding: 16px; }
+.steps .n { flex: 0 0 34px; height: 34px; border-radius: 50%; background: var(--g-navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
+.steps b { color: var(--g-navy); font-size: 17px; }
+.steps p { margin: 4px 0 0; }
+.points { max-width: 75ch; }
+.points dt { font-weight: 700; color: var(--g-navy); margin-top: 14px; font-size: 17px; }
+.points dd { margin: 2px 0 0; font-size: 17px; }
+td.k { font-weight: 700; color: var(--g-navy); }
+.official { list-style: none; padding: 0; max-width: 760px; border-top: 1px solid var(--g-line); }
+.official li { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--g-line); }
+.official a:first-child { font-weight: 700; color: var(--g-navy); }
+.official .prof { margin-left: auto; }
+.ext { font-size: 13px; margin-left: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.g-actions { flex-wrap: wrap; }
+.ends { text-align: center; }
+.ends .note { color: #dfe6f0; max-width: 70ch; margin: 0 auto 12px; }

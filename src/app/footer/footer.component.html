@@ -3,39 +3,41 @@
 <footer class="site-footer">
   <div class="cols g-wrap">
     <div class="col contact">
-      <h3>Contact us</h3>
-      <p><a [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp {{ contact.phoneDisplay }}</a></p>
-      <p><a [href]="contact.phoneHref"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ contact.phoneDisplay }}</a></p>
+      <p class="brand"><b>GMATclap</b> | Your Study Abroad Partner</p>
       <p><a [href]="'mailto:' + contact.email"><i class="fa-regular fa-envelope" aria-hidden="true"></i> {{ contact.email }}</a></p>
-      <p><a routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a> · <a routerLink="/enquiry">General enquiries</a></p>
+      <p><a [href]="contact.phoneHref"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ contact.phoneDisplay }}</a></p>
+      <p><a [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a></p>
+      <p><a routerLink="/"><i class="fa-solid fa-globe" aria-hidden="true"></i> www.gmatclap.com</a></p>
+      <p><a routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a> · <a routerLink="/enquiry">Contact</a></p>
     </div>
     <div class="col">
-      <h3>MBA and master’s</h3>
+      <h3>GMAT Preparation</h3>
       <ul>
-        <li><a routerLink="/admission">Admissions consulting</a></li>
-        <li><a routerLink="/free-profile-evaluation">Free profile evaluation</a></li>
-        <li><a routerLink="/mba">MBA programmes</a></li>
-        <li><a routerLink="/masters">Master’s programmes</a></li>
-        <li><a routerLink="/universities">Business schools</a></li>
-        <li><a routerLink="/results">Results</a></li>
-      </ul>
-    </div>
-    <div class="col">
-      <h3>GMAT preparation</h3>
-      <ul>
-        <li><a routerLink="/gmatofferings">Classes</a></li>
-        <li><a routerLink="/gmatstructure">Exam format</a></li>
+        <li><a routerLink="/gmatofferings">GMAT courses</a></li>
+        <li><a routerLink="/gmatstructure">Exam guide</a></li>
         <li><a routerLink="/pedagogy">How we teach</a></li>
-        <li><a routerLink="/gmatquestions">Practice</a></li>
-        <li><a href="https://www.mba.com/exams/gmat-exam/faqs" target="_blank" rel="noopener">GMAT FAQs on mba.com (external)</a></li>
+        <li><a routerLink="/gmatquestions">Practice questions</a></li>
+        <li><a [href]="contact.testPortal" target="_blank" rel="noopener">Test portal</a></li>
       </ul>
     </div>
     <div class="col">
-      <h3>About</h3>
+      <h3>Admission Consulting</h3>
       <ul>
-        <li><a routerLink="/about">About GMATclap</a></li>
+        <li><a routerLink="/admission">Admissions overview</a></li>
+        <li><a routerLink="/admission/mba">Explore MBA</a></li>
+        <li><a routerLink="/admission/masters">Explore Master’s</a></li>
+        <li><a routerLink="/universities">School directory</a></li>
+        <li><a routerLink="/admission/deadlines">Application deadlines</a></li>
+        <li><a routerLink="/free-profile-evaluation">Free profile evaluation</a></li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Resources</h3>
+      <ul>
         <li><a routerLink="/blog">Articles</a></li>
-        <li><a routerLink="/privacy-policy">Privacy policy</a></li>
+        <li><a routerLink="/results">Results</a></li>
+        <li><a routerLink="/about">About</a></li>
+        <li><a routerLink="/privacy-policy">Privacy</a></li>
       </ul>
       <ul class="social">
         <li><a href="https://www.facebook.com/GMATclap" target="_blank" rel="noopener" aria-label="GMATclap on Facebook"><i class="fa-brands fa-square-facebook"></i></a></li>
@@ -51,8 +53,8 @@
   </div>
 </footer>
 <!-- Phones: WhatsApp and free demo always one tap away. The spacer keeps it from covering the footer. -->
-<div class="mbar-space" aria-hidden="true"></div>
-<nav class="mbar" aria-label="Quick contact">
+<div class="mbar-space" aria-hidden="true" *ngIf="showBar"></div>
+<nav class="mbar" aria-label="Quick contact" *ngIf="showBar">
   <a class="wa" [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
   <a class="demo" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book free demo</a>
 </nav>

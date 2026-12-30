@@ -1,15 +1,23 @@
 <app-header></app-header>
 
-<div class="page-title__area pt-5 pt-md-10 pt-lg-15" style="background-image: url(assets/images/background3.jpg); background-size: cover; background-position: center;">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8 col-xl-6">
-        <h1 class="text-center pb-3 pb-md-5">GMAT Structure</h1>
-      </div>
-    </div>
+<section class="g-hero">
+  <div class="g-wrap">
+    <h1>Understand the exam before you prepare</h1>
+    <p class="g-lead">The GMAT assesses mathematical reasoning, reading and reasoning, and the ability to interpret data. The current exam consists of 64 questions across three sections.</p>
+    <table class="g-table exam">
+      <thead><tr><th scope="col">Section</th><th scope="col">Questions</th><th scope="col">Time</th></tr></thead>
+      <tbody>
+        <tr><td>Quantitative Reasoning</td><td>21</td><td>45 min</td></tr>
+        <tr><td>Verbal Reasoning</td><td>23</td><td>45 min</td></tr>
+        <tr><td>Data Insights</td><td>20</td><td>45 min</td></tr>
+        <tr><th scope="row">Total</th><th>64</th><th>135 min</th></tr>
+      </tbody>
+    </table>
+    <p>Total score scale: 205–805, with one optional 10-minute break. See the official <a class="g-link" href="https://www.mba.com/exams/gmat-exam/about/exam-structure" target="_blank" rel="noopener">GMAT exam structure</a> and <a class="g-link" href="https://www.mba.com/exams/gmat-exam/register" target="_blank" rel="noopener">registration and scoring</a> on mba.com.</p>
+    <p class="g-muted">Checked 30 December 2026. GMAC can change the exam; mba.com is the final word.</p>
+    <div class="g-actions"><a class="g-btn" routerLink="/enquiry" [queryParams]="{ service: 'demo' }">Book a free demo</a></div>
   </div>
-</div>
-
+</section>
 
 <div style="border-radius: 8px; padding: 16px">
   <h4 style="margin: auto">

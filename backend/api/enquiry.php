@@ -35,7 +35,7 @@ if (clean($in['website'] ?? '', 200) !== '') {
 }
 
 const SERVICES   = ['admissions', 'essay', 'interview', 'demo', 'general'];
-const PROGRAMMES = ['mba', 'isb-pgp', 'isb-pgp-yl', 'mim', 'finance', 'business-analytics', 'undecided'];
+const PROGRAMMES = ['mba', 'isb-pgp', 'isb-pgp-yl', 'iim-one-year', 'deferred-mba', 'masters', 'mim', 'finance', 'business-analytics', 'undecided'];
 const PACKAGES   = ['1', '3', '5', '7'];
 const COURSES    = ['live', 'tutoring', 'testplus'];
 

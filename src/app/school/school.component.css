@@ -1,0 +1,3 @@
+.where { color: var(--g-muted); font-weight: 600; }
+.tag { background: var(--g-soft); color: var(--g-navy); border-radius: 99px; padding: 0 8px; font-size: 12px; font-weight: 700; margin-right: 4px; }
+.official li b { color: var(--g-navy); }

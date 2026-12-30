@@ -2,8 +2,8 @@
 <main>
   <section class="g-hero">
     <div class="g-wrap">
-      <h1>Enquire about GMAT classes or admissions help</h1>
-      <p class="g-lead">Tell us what you need and how to reach you. For a free review of your MBA or master’s profile, use the <a class="g-link" routerLink="/free-profile-evaluation">free profile evaluation</a>.</p>
+      <h1>Let’s discuss your next step</h1>
+      <p class="g-lead">Choose a GMAT demo, preparation, MBA or Master’s application guidance, essay review or interview preparation. Share your details and preferred contact channel so we can follow up. For a free review of your MBA or master’s profile, use the <a class="g-link" routerLink="/free-profile-evaluation">free profile evaluation</a>.</p>
     </div>
   </section>
   <section class="g-section">
@@ -36,7 +36,7 @@
             <div><label for="en-prog">Programme <span class="opt">(optional)</span></label>
               <select id="en-prog" name="programme" [(ngModel)]="form.programme"><option value="">Not sure yet</option><option *ngFor="let p of programmes" [value]="p.key">{{ p.label }}</option></select></div>
             <div><label for="en-school">Target school <span class="opt">(optional)</span></label>
-              <select id="en-school" name="school" [(ngModel)]="form.school"><option value="">Choose</option><option *ngFor="let s of schools" [value]="s.id">{{ s.name }}</option></select></div>
+              <select id="en-school" name="school" [(ngModel)]="form.school"><option value="">Choose</option><option *ngFor="let s of schools" [value]="s.id">{{ s.name }} ({{ s.programmeLabel }})</option></select></div>
             <div *ngIf="form.service === 'essay' || form.service === 'interview'"><label for="en-dl">Your deadline <span class="opt">(optional)</span></label>
               <input id="en-dl" type="text" name="deadline" placeholder="e.g. 6 Jan 2027" [(ngModel)]="form.deadline" /></div>
           </div>

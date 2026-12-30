@@ -4,7 +4,8 @@
     <a class="logo" routerLink="/" aria-label="GMATclap home">
       <img src="assets/images/logoo.png" alt="GMATclap" width="100" height="100" />
     </a>
-    <a class="cta-mobile" routerLink="/free-profile-evaluation">Free evaluation</a>
+    <a class="cta-mobile" *ngIf="!gmatContext" routerLink="/free-profile-evaluation">Free evaluation</a>
+    <a class="cta-mobile" *ngIf="gmatContext" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book demo</a>
     <button type="button" class="menu-btn" (click)="mobileOpen = !mobileOpen" [attr.aria-expanded]="mobileOpen" aria-controls="site-nav">
       {{ mobileOpen ? 'Close' : 'Menu' }}
     </button>
@@ -15,8 +16,8 @@
             <button type="button" class="top-link" (click)="toggle(m.key)" [attr.aria-expanded]="open === m.key" [attr.aria-controls]="'menu-' + m.key">
               {{ m.label }}<span class="caret" aria-hidden="true">▾</span>
             </button>
-            <ul class="sub" [id]="'menu-' + m.key" [hidden]="open !== m.key">
-              <li *ngFor="let l of m.links"><a [routerLink]="l.path" [fragment]="l.fragment">{{ l.label }}</a></li>
+            <ul class="sub" [class.wide]="m.links.length > 8" [id]="'menu-' + m.key" [hidden]="open !== m.key">
+              <li *ngFor="let l of m.links"><a *ngIf="l.href; else int" [href]="l.href" target="_blank" rel="noopener">{{ l.label }}<span class="sr"> (opens in a new tab)</span></a><ng-template #int><a [routerLink]="l.path" [queryParams]="l.query" [fragment]="l.fragment">{{ l.label }}</a></ng-template></li>
             </ul>
           </ng-container>
           <ng-template #plain><a class="top-link" [routerLink]="m.path">{{ m.label }}</a></ng-template>
@@ -24,8 +25,8 @@
       </ul>
       <div class="util">
         <a class="test" [href]="contact.testPortal" target="_blank" rel="noopener" title="Opens the GMATclap online test portal in a new tab">Online Test</a>
-        <a class="wa" [href]="contact.whatsapp" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="g-btn cta" routerLink="/free-profile-evaluation">Free profile evaluation</a>
+        <a *ngIf="gmatContext; else evalCta" class="g-btn cta" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a>
+        <ng-template #evalCta><a class="g-btn cta" routerLink="/free-profile-evaluation">Free profile evaluation</a></ng-template>
       </div>
     </nav>
   </div>

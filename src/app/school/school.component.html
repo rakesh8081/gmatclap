@@ -1,0 +1,50 @@
+<app-header></app-header>
+<main *ngIf="s; else missing">
+  <section class="g-hero">
+    <div class="g-wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a routerLink="/admission">Admission Consulting</a> <span aria-hidden="true">›</span> <a routerLink="/universities">School directory</a> <span aria-hidden="true">›</span> <span>{{ s.name }}</span></nav>
+      <h1>{{ s.name }} {{ s.programmeLabel }}</h1>
+      <p class="where">{{ s.country }} · {{ s.programmeLabel }}<ng-container *ngIf="s.groups.length"> · <span class="tag" *ngFor="let g of s.groups">{{ label(g) }}</span></ng-container></p>
+      <p class="g-lead">Explore the {{ s.name }} {{ s.programmeLabel }} as you assess your career objectives, location and fit. Review the academic structure, entry requirements, funding and employment outcomes directly with the school.</p>
+      <div class="g-actions">
+        <a class="g-btn" routerLink="/free-profile-evaluation" [queryParams]="{ programme: evalProgramme, school: s.id }">Evaluate my profile</a>
+        <a class="g-btn ghost" [href]="s.deadlineSource" target="_blank" rel="noopener">Official application calendar<span class="sr"> (opens in a new tab)</span></a>
+      </div>
+      <p class="g-pending" *ngIf="showPending" style="margin-top: 14px">Profile shell only. Class profile, fees and outcomes to be researched from official sources and reviewed before this page is indexed.</p>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="g-wrap">
+      <h2>Application deadlines</h2>
+      <ul class="official" *ngIf="d?.rounds?.length; else noDates">
+        <li *ngFor="let r of d!.rounds"><b>{{ r.round }}<ng-container *ngIf="r.intake"> · {{ r.intake }}</ng-container></b> <span>{{ r.local }}</span><span class="g-muted" *ngIf="r.ist">In India: {{ r.ist }}</span><span class="g-muted" *ngIf="r.checked">Verified · {{ r.checked }}</span></li>
+      </ul>
+      <ng-template #noDates><p>{{ state === 'loading' ? 'Loading…' : 'Confirm on official website. We have not yet verified a date for the current intake.' }}</p></ng-template>
+      <p><a class="g-link" [href]="s.deadlineSource" target="_blank" rel="noopener">{{ s.name }} official calendar<span class="ext" aria-hidden="true">↗</span></a><ng-container *ngIf="s.events"> · <a class="g-link" [href]="s.events" target="_blank" rel="noopener">Events calendar<span class="ext" aria-hidden="true">↗</span></a></ng-container></p>
+      <p class="g-muted">Dates are subject to changes by schools. Check the official page before you submit.</p>
+    </div>
+  </section>
+
+  <section class="g-section soft">
+    <div class="g-wrap">
+      <h2>What to check on the official site</h2>
+      <table class="g-table g-cards">
+        <thead><tr><th scope="col">Topic</th><th scope="col">What to look for</th><th scope="col">Status here</th></tr></thead>
+        <tbody><tr *ngFor="let m of modules"><td class="k" data-l="Topic">{{ m.m }}</td><td data-l="What to look for">{{ m.what }}</td><td data-l="Status here">Not published / not verified</td></tr></tbody>
+      </table>
+      <p class="g-muted">GMATclap is not affiliated with {{ s.name }}. School facts come from the school; our commentary is kept separate.</p>
+    </div>
+  </section>
+
+  <section class="g-section navy ends">
+    <div class="g-wrap">
+      <h2>Not sure this programme fits your profile?</h2>
+      <div class="g-actions"><a class="g-btn" routerLink="/free-profile-evaluation" [queryParams]="{ programme: evalProgramme, school: s.id }">Get a free profile evaluation</a> <a class="g-btn ghost" routerLink="/enquiry" [queryParams]="{ service: 'admissions', school: s.id, programme: s.programme }">Discuss this school</a></div>
+    </div>
+  </section>
+</main>
+<ng-template #missing>
+  <main><section class="g-section"><div class="g-wrap"><h1>Programme not found</h1><p><a routerLink="/universities">Browse the school directory</a></p></div></section></main>
+</ng-template>
+<app-footer></app-footer>

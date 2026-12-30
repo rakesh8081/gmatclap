@@ -3,40 +3,81 @@
   <section class="hero">
     <div class="g-wrap grid">
       <div class="copy">
-        <div class="trust-m">
-          <img src="assets/images/rajtomarsir.jpg" alt="" width="72" height="80" />
-          <p><b>Raaj Tomar</b><br />GMAT coach and admissions consultant, IIM Ahmedabad alumnus</p>
-        </div>
-        <h1>From GMAT preparation to business school admissions</h1>
-        <p class="g-lead">Live GMAT classes and one-to-one admissions guidance from Raaj Tomar. Start with a free demo class, or ask us anything on WhatsApp.</p>
+        <h1>Your next big opportunity starts here.</h1>
+        <p class="g-lead">Build the skills to excel on the GMAT and the confidence to apply to the right business schools. GMATclap combines focused preparation with personalised admissions guidance.</p>
         <div class="g-actions">
           <a class="g-btn big" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a>
-          <a class="g-btn wa big" [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>&nbsp;WhatsApp us</a>
+          <a class="g-btn ghost big" routerLink="/free-profile-evaluation">Get a free profile evaluation</a>
         </div>
-        <div class="g-chips more">
-          <a class="g-chip" routerLink="/free-profile-evaluation">Free profile evaluation</a>
-          <a class="g-chip" routerLink="/gmatofferings">GMAT classes</a>
-          <a class="g-chip" routerLink="/mba">MBA</a>
-          <a class="g-chip" routerLink="/masters">Master’s</a>
-        </div>
+        <p class="wa-line"><a [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ask us on WhatsApp</a></p>
       </div>
       <figure class="photo">
-        <img src="assets/images/rajtomarsir.jpg" alt="Raaj Tomar, founder of GMATclap" width="750" height="835" />
-        <figcaption><b>Raaj Tomar</b> · GMAT coach and admissions consultant · IIM Ahmedabad alumnus</figcaption>
+        <img src="assets/images/rajtomarsir.jpg" alt="Raaj Tomar, founder and lead trainer of GMATclap" width="750" height="835" />
+        <figcaption><b>Raaj Tomar</b> · MBA, IIM Ahmedabad · B.Tech, JEC Jabalpur</figcaption>
       </figure>
     </div>
-    <div class="g-wrap" *ngIf="proof.length">
-      <ul class="proof" aria-label="Student results">
-        <li *ngFor="let p of proof"><b>{{ p.big }}</b><span>{{ p.small }}</span></li>
-      </ul>
+  </section>
+
+  <section class="g-section paths">
+    <div class="g-wrap">
+      <h2>What would you like help with?</h2>
+      <div class="g-grid two">
+        <a class="g-card path" routerLink="/gmatofferings">
+          <span class="ico" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>
+          <h3>GMAT Preparation</h3>
+          <p>Master Quant, Verbal and Data Insights with concept-led teaching, deliberate practice and feedback. Find the learning format that fits your schedule.</p>
+          <span class="g-link">Explore GMAT courses →</span>
+        </a>
+        <a class="g-card path" routerLink="/admission">
+          <span class="ico" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+          <h3>Admission Consulting</h3>
+          <p>Turn your academic and professional experience into a well-researched application strategy. From school selection to interviews, we help you make informed choices.</p>
+          <span class="g-link">Explore admissions services →</span>
+        </a>
+      </div>
+      <p class="explore">Explore programmes: <a routerLink="/admission/mba">MBA</a> • <a routerLink="/admission/masters">Master’s</a> • <a routerLink="/admission/deadlines">Deadlines</a></p>
     </div>
   </section>
 
   <section class="g-section soft" *ngIf="results.length">
     <div class="g-wrap">
-      <h2>Results</h2>
+      <h2>Progress that speaks for itself</h2>
+      <ul class="proof" aria-label="Student results" *ngIf="proof.length">
+        <li *ngFor="let p of proof"><b>{{ p.big }}</b><span>{{ p.small }}</span></li>
+      </ul>
       <app-results-grid [limit]="5"></app-results-grid>
       <p><a class="g-link" routerLink="/results">See all results</a></p>
+    </div>
+  </section>
+
+  <section class="g-section">
+    <div class="g-wrap">
+      <h2>A smarter way to prepare</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><b>Diagnose</b><p>Find your starting point: conceptual, application, accuracy and timing gaps.</p></li>
+        <li><span class="n">02</span><b>Learn the concepts</b><p>Build understanding before relying on shortcuts.</p></li>
+        <li><span class="n">03</span><b>Practise strategically</b><p>Work through varied problems and compare strategies.</p></li>
+        <li><span class="n">04</span><b>Review performance</b><p>Timed practice, an error log and mock analysis; repeat weak areas.</p></li>
+      </ol>
+      <p><a class="g-link" routerLink="/pedagogy">How we teach</a></p>
+    </div>
+  </section>
+
+  <section class="g-section tint">
+    <div class="g-wrap">
+      <div class="g-grid two">
+        <div class="g-card">
+          <h3>Explore your options</h3>
+          <p>Not sure whether an MBA or a specialised Master’s is right for you? Compare programmes, work experience expectations and career outcomes.</p>
+          <div class="g-actions"><a class="g-btn ghost" routerLink="/admission/mba">Explore MBA</a> <a class="g-btn ghost" routerLink="/admission/masters">Explore Master’s</a></div>
+        </div>
+        <div class="g-card">
+          <h3>Never miss an application window</h3>
+          <p>View upcoming deadlines with direct links to official school calendars.</p>
+          <div class="g-actions"><a class="g-btn ghost" routerLink="/admission/deadlines">View deadline tracker</a></div>
+        </div>
+      </div>
+      <div class="g-dl-wrap" style="margin-top: 16px"><app-deadline-panel [count]="3"></app-deadline-panel></div>
     </div>
   </section>
 
@@ -44,10 +85,13 @@
     <div class="g-wrap founder">
       <img src="assets/images/rajtomarsir.jpg" alt="Raaj Tomar" width="300" height="334" loading="lazy" />
       <div>
-        <h2>Meet Raaj Tomar</h2>
-        <p class="g-lead">Raaj Tomar, founder of GMATclap, holds an MBA from IIM Ahmedabad and an engineering degree from JEC Jabalpur. His work spans education, consulting and healthcare.</p>
+        <h2>Learn from an experienced mentor</h2>
+        <p class="g-lead">Raaj Tomar, founder and lead trainer of GMATclap, holds an MBA from IIM Ahmedabad and a B.Tech from JEC Jabalpur.</p>
         <ul class="creds">
           <li><b>MBA</b>IIM Ahmedabad</li>
+          <li><b>B.Tech</b>JEC Jabalpur</li>
+        </ul>
+        <ul class="creds g-pending" *ngIf="showPending">
           <li><b>15+ years</b>mentoring GMAT, GRE and CAT students</li>
           <li><b>Taught with</b>IMS, Career Launcher and Leverage Edu</li>
         </ul>
@@ -59,39 +103,10 @@
     </div>
   </section>
 
-  <section class="g-section tint g-dl-wrap">
-    <div class="g-wrap"><app-deadline-panel [count]="3"></app-deadline-panel></div>
-  </section>
-
-  <section class="g-section soft">
+  <section class="g-section soft" *ngIf="articles.length">
     <div class="g-wrap">
-      <h2>How we can help</h2>
-      <div class="g-grid help">
-        <div class="g-card">
-          <span class="ico" aria-hidden="true"><i class="fa-solid fa-chalkboard-user"></i></span>
-          <h3>GMAT {{ live.name | lowercase }}</h3>
-          <p>{{ live.audience }}</p>
-          <a class="g-link" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a>
-        </div>
-        <div class="g-card">
-          <span class="ico" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
-          <h3>MBA admissions consulting</h3>
-          <p>Choose programmes, explain your career plans and decide which experiences belong in your application.</p>
-          <a class="g-link" routerLink="/free-profile-evaluation">Get my free profile evaluation</a>
-        </div>
-        <div class="g-card">
-          <span class="ico" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
-          <h3>Master’s programmes</h3>
-          <p>Compare management, finance and analytics degrees early in your career, and see how schools count your internships and work.</p>
-          <a class="g-link" routerLink="/masters">Explore master’s programmes</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="g-section" *ngIf="articles.length">
-    <div class="g-wrap">
-      <h2>Useful reading</h2>
+      <h2>Insights for your next step</h2>
+      <p>Latest GMAT strategy, school research, application essays and interviews.</p>
       <div class="g-grid">
         <article class="g-card article" *ngFor="let p of articles">
           <a [routerLink]="['/blog', p.slug]" class="thumb" tabindex="-1" aria-hidden="true">
@@ -103,19 +118,18 @@
           <p>{{ p.summary }}</p>
         </article>
       </div>
-      <p><a class="g-link" routerLink="/blog">All articles</a></p>
+      <p><a class="g-link" routerLink="/blog">Read articles</a></p>
     </div>
   </section>
 
   <section class="g-section navy ends">
     <div class="g-wrap">
-      <h2>Ready to start?</h2>
-      <p>Try a free demo class, or tell us about your plans on WhatsApp.</p>
+      <h2>Ready to get started?</h2>
+      <p>Tell us where you are today, and we will help you identify your next step.</p>
       <div class="g-actions">
-        <a class="g-btn big" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a free demo</a>
-        <a class="g-btn wa big" [href]="contact.whatsapp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>&nbsp;WhatsApp us</a>
+        <a class="g-btn big" routerLink="/enquiry" [queryParams]="contact.demoQuery">Book a demo</a>
+        <a class="g-btn ghost big" routerLink="/free-profile-evaluation">Evaluate my profile</a>
       </div>
-      <p class="sub"><a routerLink="/free-profile-evaluation">Or get a free profile evaluation</a></p>
     </div>
   </section>
 </main>

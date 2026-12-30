@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SHOW_PENDING } from '../release.config';
 
 @Component({
   selector: 'app-pedagogy',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './pedagogy.component.css'
 })
 export class PedagogyComponent {
+  readonly showPending = SHOW_PENDING; // 60 hours / test counts conflict across briefs: hidden on the live site until Raaj confirms
 
 }

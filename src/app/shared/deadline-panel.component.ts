@@ -28,8 +28,8 @@ import { DeadlinesService } from '../deadlines.service';
     .h { font-size: 20px !important; margin: 0 0 10px !important; }
     .list { list-style: none; padding: 0; margin: 0 0 12px; }
     .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid #eef1f5; }
-    .school { font-weight: 700; color: #13213c; }
-    .date { font-weight: 700; color: #a41212; text-align: right; }
+    .school { font-weight: 700; color: #142840; }
+    .date { font-weight: 700; color: #d22427; text-align: right; }
     .meta { grid-column: 1 / -1; color: #55607a; font-size: 14px; }
   `],
 })
