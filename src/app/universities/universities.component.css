@@ -21,3 +21,4 @@
 .tags { display: inline-flex; gap: 6px; }
 .tag { background: var(--g-soft); color: var(--g-navy); border-radius: 99px; padding: 0 8px; font-size: 12px; font-weight: 700; }
 .count { margin: 0 0 8px; }
+.crumbs span[aria-hidden] { margin: 0 6px; }
