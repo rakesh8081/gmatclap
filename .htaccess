@@ -1,0 +1,52 @@
+# STAGING .htaccess (copied in by .github/workflows/staging.yml). Never use on www.gmatclap.com.
+# Keeps the test copy out of search engines and sends form notifications nowhere.
+# Hostinger's Git deploy keeps a .git folder in public_html: never serve it or other dotfiles.
+RedirectMatch 404 /\.(git|github)(/|$)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes
+
+# Our own "page not found" page, served with a real 404 status.
+ErrorDocument 404 /not-found/index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Staging: https only, no canonical-host redirect (this copy lives on its own test address).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Old or duplicate addresses go to the page that replaced them.
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^gmat/?$ /gmatstructure [R=301,L]
+RewriteRule ^master(/gmat-with-raaj)?/?$ /master-gmat-with-raaj [R=301,L]
+
+# 3. /about is served from about/index.html with no redirect. (/about/ also works; its canonical tag points to /about.
+#    A 301 from /about/ to /about looped on this server, so there is none.)
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+DirectorySlash Off
+
+# Long cache for fingerprinted build files; pages are always checked again.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+# Form notifications from staging are not emailed (records still save; see /api/admin.php).
+# To test emails, put a test inbox address here instead of "none".
+SetEnv GC_NOTIFY_EMAIL none
+# Test records are kept outside the web root (staging on 6digital.in hosting).
+SetEnv GC_DATA_DIR /home/u714604022/domains/6digital.in/gmatclap-staging-data
